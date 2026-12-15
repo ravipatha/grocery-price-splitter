@@ -19,15 +19,30 @@ button,select,input:not([type=checkbox]){min-height:40px}
 button{cursor:pointer}
 h1,h2,h3,.display{font-family:Archivo,system-ui,sans-serif}
 .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
-main{max-width:1060px;margin:0 auto;padding:18px 16px 64px}
+main{max-width:1060px;margin:0 auto;padding:18px 16px 104px}
 .intro{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin:6px 0 14px}
 .intro h1{font-size:clamp(28px,6vw,44px);line-height:1.02;margin:0;font-weight:900;letter-spacing:-.02em;max-width:620px}
 .intro p{color:var(--dim);max-width:560px;margin:8px 0 0}
 .badge{display:inline-block;background:var(--ticket);color:var(--ticket-text);font-family:Archivo,sans-serif;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;transform:rotate(-1.5deg)}
 .notice{border:1.5px dashed var(--border);background:var(--surface);border-radius:var(--radius);padding:12px 14px;font-size:14px}
 .notice strong{font-family:Archivo,sans-serif}
+.paste-card{background:var(--surface);border:2px solid var(--text);border-radius:18px;padding:18px;margin:16px 0 14px;box-shadow:6px 6px 0 var(--ticket)}
+.paste-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.paste-head h2{font-size:clamp(22px,4vw,30px);line-height:1.05;margin:0;font-weight:900}
+.paste-card .sub{margin:8px 0 12px}
+.paste-card textarea{min-height:132px;background:var(--bg);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:15px;line-height:1.55}
+.paste-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.paste-report{margin-top:16px}
+.paste-report:empty{display:none}
+.paste-report h3{margin:18px 0 8px;font-size:17px}
+.paste-report ul{margin:0;padding-left:20px}
+.paste-report li{margin:8px 0}
+.paste-summary{background:var(--alt);border-radius:12px;padding:12px 14px;font-weight:700}
+.paste-candidates{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.paste-candidates .btn{min-height:38px;padding:7px 12px;font-size:13px;text-align:left}
 nav.tabs{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;padding:12px 2px;background:var(--bg);scrollbar-width:none}
-nav.tabs a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);text-decoration:none;font-weight:700;font-size:14px}
+nav.tabs a,nav.tabs button{flex:0 0 auto;display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);text-decoration:none;font-weight:700;font-size:14px}
+nav.tabs button{background:var(--ticket);border-color:var(--ticket);color:var(--ticket-text)}
 section{margin-top:30px;scroll-margin-top:70px}
 section>h2{font-size:22px;font-weight:800;margin:0 0 4px}
 .sub{color:var(--dim);font-size:14px;margin:0 0 14px;max-width:760px}
@@ -114,9 +129,35 @@ footer{margin-top:44px;border-top:1px dashed var(--border);padding-top:18px;colo
 footer a{color:inherit}
 .toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(80px);background:var(--text);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:700;z-index:50;transition:transform .25s;max-width:92vw;text-align:center}
 .toast.show{transform:translateX(-50%) translateY(0)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.chat-launcher{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;display:inline-flex;align-items:center;gap:9px;min-height:52px;padding:12px 18px;border:2px solid var(--ticket-text);border-radius:999px;background:var(--ticket);color:var(--ticket-text);font-family:Archivo,system-ui,sans-serif;font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,.24)}
+.chat-launcher svg{width:22px;height:22px;flex:0 0 auto}
+.chat-panel{position:fixed;right:16px;bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:61;width:min(420px,calc(100vw - 24px));height:min(650px,calc(100dvh - 112px));display:flex;flex-direction:column;overflow:hidden;background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.chat-panel[hidden]{display:none!important}
+.chat-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:16px 18px;background:var(--text);color:var(--bg)}
+.chat-head h2{font-size:19px;line-height:1.15;margin:0}
+.chat-head p{margin:4px 0 0;font-size:13px;opacity:.78}
+.chat-close{flex:0 0 auto;width:40px;height:40px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font-size:22px;line-height:1}
+.chat-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.chat-msg{max-width:88%;padding:11px 13px;border-radius:16px;font-size:14px;overflow-wrap:anywhere}
+.chat-msg p{margin:0 0 8px}.chat-msg p:last-child{margin-bottom:0}
+.chat-msg ul{margin:6px 0 8px;padding-left:19px}.chat-msg li{margin:4px 0}
+.chat-msg.bot{align-self:flex-start;background:var(--surface);border:1px solid var(--border);border-bottom-left-radius:5px}
+.chat-msg.user{align-self:flex-end;background:var(--accent);color:var(--on-accent);border-bottom-right-radius:5px}
+.chat-msg .chat-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chat-msg .btn{min-height:38px;padding:7px 12px;font-size:13px}
+.chat-typing{display:inline-flex;gap:4px;align-items:center;min-height:20px}
+.chat-typing i{width:7px;height:7px;border-radius:50%;background:var(--dim);animation:chat-pulse 1s infinite}
+.chat-typing i:nth-child(2){animation-delay:.15s}.chat-typing i:nth-child(3){animation-delay:.3s}
+@keyframes chat-pulse{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
+.chat-suggestions{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px 0;background:var(--surface)}
+.chat-suggestions button{border:1px solid var(--border);background:var(--bg);border-radius:999px;padding:8px 11px;font-size:13px;font-weight:700;text-align:left}
+.chat-form{display:flex;gap:9px;padding:12px 14px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--surface)}
+.chat-form input{flex:1;min-width:0;border:1px solid var(--border);border-radius:999px;background:var(--bg);padding:10px 14px}
+.chat-form button{flex:0 0 auto;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);padding:10px 17px;font-weight:800}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.chat-typing i{animation:none!important}}
 @media(max-width:820px){.storebars{grid-template-columns:repeat(2,1fr)}.splitgrid,.compare,.suggest{grid-template-columns:1fr}.specials{grid-template-columns:repeat(2,1fr)}form.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ticketgrid{grid-template-columns:1fr}}
-@media(max-width:520px){.specials{grid-template-columns:1fr}.prices{grid-template-columns:repeat(2,1fr)}.pred li{flex-direction:column;gap:4px}.pred .when{text-align:left}main{padding:14px 12px 56px}}
+@media(max-width:520px){.specials{grid-template-columns:1fr}.prices{grid-template-columns:repeat(2,1fr)}.pred li{flex-direction:column;gap:4px}.pred .when{text-align:left}main{padding:14px 12px 96px}.chat-panel{left:12px;right:12px;width:auto;height:min(680px,calc(100dvh - 104px))}.chat-launcher{right:12px}.chat-msg{max-width:92%}}
 </style>
 </head>
 <body>
@@ -129,10 +170,30 @@ footer a{color:inherit}
     </div>
   </div>
 
-  <div class="notice"><strong>How to test:</strong> start with the sample basket below, change quantities, add this week's catalogue specials, or add your own item with prices you've seen. Then tell us: would you split your shop for this saving? Prices are a snapshot checked 1-15 Dec 2026 (catalogue week from Wed 16 Dec), labelled with sources, not live pricing. Your list lives only in this tab and resets when you close it.</div>
+  <section class="paste-card" id="paste" aria-labelledby="paste-title">
+    <div class="paste-head">
+      <h2 id="paste-title">Paste your grocery list</h2>
+      <span class="badge">Start here</span>
+    </div>
+    <p class="sub">Paste one item per line. We will match each line against tracked products and this week's catalogue specials, add the matches with quantities and prices, and clearly list anything we cannot match.</p>
+    <div class="field">
+      <label for="paste-list">Your list</label>
+      <textarea id="paste-list" rows="6" placeholder="2 x Coke 30 pack&#10;Finish tablets&#10;Huggies size 4&#10;Cadbury Favourites 470g&#10;sunscreen&#10;fresh basil"></textarea>
+    </div>
+    <p class="small">Quantities can go first, such as “2 x Coke 30 pack”, or last, such as “Tim Tam x 3”. Brand names and pack sizes help us match the right item.</p>
+    <div class="paste-actions">
+      <button type="button" class="btn primary" id="paste-add">Match and add to my list</button>
+      <button type="button" class="btn" id="paste-replace">Match and replace my list</button>
+      <button type="button" class="btn" id="paste-example">Try an example</button>
+      <button type="button" class="btn" id="paste-clear">Clear paste box</button>
+    </div>
+    <div class="paste-report" id="paste-report" aria-live="polite"></div>
+  </section>
+
+  <div class="notice"><strong>How to test:</strong> paste your list above, try the sample basket, ask the assistant when something may be on sale, or add your own item with prices you've seen. Then tell us: would you split your shop for this saving? Prices are a snapshot checked 1-15 Dec 2026 (catalogue week from Wed 16 Dec), labelled with sources, not live pricing. Your list lives only in this tab and resets when you close it.</div>
 
   <nav class="tabs" aria-label="Sections">
-    <a href="#verdict">Verdict</a><a href="#split">Your split</a><a href="#predict">Sale predictions</a><a href="#compare">Compare prices</a><a href="#specials">This week's specials</a><a href="#add">Add your own</a><a href="#feedback">Feedback</a>
+    <a href="#paste">Paste list</a><a href="#verdict">Verdict</a><a href="#split">Your split</a><a href="#predict">Sale predictions</a><a href="#compare">Compare prices</a><a href="#specials">This week's specials</a><a href="#add">Add your own</a><a href="#feedback">Feedback</a><button type="button" data-open-chat>Ask assistant</button>
   </nav>
 
   <div class="controls">
@@ -232,6 +293,36 @@ footer a{color:inherit}
     <p><strong>Sources &amp; honesty notes.</strong> Catalogue specials: <a href="https://www.ozbargain.com.au/node/988877" target="_blank" rel="noopener">Coles NSW half-price report (OzBargain / StockUpApp)</a>, valid Wed 16 to Thu 24 Dec 2026; <a href="https://www.aldi.com.au/special-buys/2026-12-16" target="_blank" rel="noopener">ALDI official Special Buys list</a>, on sale Wed 16 Dec 2026. Tracked prices come from publicly visible listings (PriceProof, CraigSaves, ShopHop, Grocerize, store websites) checked 1-15 Dec 2026, and each price shows its source. ALDI Mamia shelf prices from <a href="https://www.aldi.com.au/product/mamia-size-4-nappies-10-15kg-50pk-000000000000640046" target="_blank" rel="noopener">aldi.com.au</a>. Retailers block live price feeds, so nothing here is live; always check the shelf price before you buy. Amazon prices may be Subscribe &amp; Save where noted.</p>
   </footer>
 </main>
+<button type="button" class="chat-launcher" id="chat-launcher" aria-expanded="false" aria-controls="chat-panel">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"></path><path d="M8 10h8M8 13.5h5"></path></svg>
+  Ask assistant
+</button>
+<section class="chat-panel" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>
+  <div class="chat-head">
+    <div>
+      <h2 id="chat-title">Grocery assistant</h2>
+      <p>Ask about prices, sale timing, specials or your split.</p>
+    </div>
+    <button type="button" class="chat-close" id="chat-close" aria-label="Close assistant">×</button>
+  </div>
+  <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-label="Assistant conversation">
+    <div class="chat-msg bot">
+      <p>Hi. I answer from the tracked prices, sale cycles and catalogue specials already on this page.</p>
+      <p>Try asking when Finish will be on sale at Woolworths, where Coke is cheapest, or whether your split is worth the extra trip.</p>
+    </div>
+  </div>
+  <div class="chat-suggestions" aria-label="Suggested questions">
+    <button type="button" data-chat-q="When will Finish be on sale at Woolworths?">When will Finish be on sale?</button>
+    <button type="button" data-chat-q="Where is Coke cheapest?">Where is Coke cheapest?</button>
+    <button type="button" data-chat-q="What is half price at Coles this week?">Coles half price picks</button>
+    <button type="button" data-chat-q="Is my split worth it?">Is my split worth it?</button>
+  </div>
+  <form class="chat-form" id="chat-form">
+    <label class="sr-only" for="chat-input">Ask the grocery assistant</label>
+    <input id="chat-input" type="text" maxlength="300" autocomplete="off" placeholder="Ask about a product or your list">
+    <button type="submit">Send</button>
+  </form>
+</section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -344,8 +435,9 @@ function renderSplit(c){
   }).join("");
 }
 
-function prediction(p){
-  var last = state.preferred==="woolworths" ? p.lastWoolworths : p.lastColes;
+function prediction(p,storeId){
+  var store=storeId||state.preferred;
+  var last = store==="woolworths" ? p.lastWoolworths : p.lastColes;
   if(last==null) return {cls:"later", label:"No clear cycle", detail:"Not enough tracked specials to call it. Buy on price, not timing."};
   if(last===0) return {cls:"now", label:"On special now / just was", detail:"It was discounted in the current cycle. Grab it before the catalogue turns over."};
   var due=p.cycleWeeks-last;
@@ -426,6 +518,19 @@ function renderSpecials(){
   document.getElementById("special-more").style.display = all.length>state.specialShown ? "" : "none";
 }
 
+function addSpecialToList(sp,qty){
+  var slug=sp.productSlug;
+  if(!slug||!product(slug)){
+    slug="special-"+sp.store+"-"+sp.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,48);
+    if(!product(slug)){
+      var prices={woolworths:null,coles:null,aldi:null,amazon:null}; prices[sp.store]=sp.priceCents;
+      var sources={}; sources[sp.store]={note:sp.wasCents?"was "+money(sp.wasCents):"",source:sp.sourceLabel,checked:""};
+      PRODUCTS.push({slug:slug,name:sp.name,sizeLabel:"Catalogue special",category:sp.category,regularCents:sp.wasCents,specialCents:sp.priceCents,cycleWeeks:4,lastWoolworths:null,lastColes:null,alternativeNote:"",sourceUrl:"",prices:prices,sources:sources});
+    }
+  }
+  state.list[slug]=(state.list[slug]||0)+(qty||1);
+  return slug;
+}
 function render(){
   var c=compute();
   document.getElementById("thr-out").textContent=money(state.thresholdCents);
@@ -459,16 +564,7 @@ document.addEventListener("click",function(e){
   if(el.hasAttribute("data-add")){ var s3=el.getAttribute("data-add"); state.list[s3]=(state.list[s3]||0)+1; render(); toast(product(s3).name+" added to your list."); return; }
   if(el.hasAttribute("data-special")){
     var sp=SPECIALS[Number(el.getAttribute("data-special"))];
-    var slug=sp.productSlug;
-    if(!slug||!product(slug)){
-      slug="special-"+sp.store+"-"+sp.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,48);
-      if(!product(slug)){
-        var prices={woolworths:null,coles:null,aldi:null,amazon:null}; prices[sp.store]=sp.priceCents;
-        var sources={}; sources[sp.store]={note:sp.wasCents?"was "+money(sp.wasCents):"",source:sp.sourceLabel,checked:""};
-        PRODUCTS.push({slug:slug,name:sp.name,sizeLabel:"Catalogue special",category:sp.category,regularCents:sp.wasCents,specialCents:sp.priceCents,cycleWeeks:4,lastWoolworths:null,lastColes:null,alternativeNote:"",sourceUrl:"",prices:prices,sources:sources});
-      }
-    }
-    state.list[slug]=(state.list[slug]||0)+1; render();
+    addSpecialToList(sp,1); render();
     toast(sp.name+" added. See it in your split above.");
     return;
   }
@@ -530,6 +626,716 @@ document.querySelectorAll("#store-chips button").forEach(function(b){
 document.getElementById("special-search").addEventListener("input",function(e){ state.specialQuery=e.target.value.trim().toLowerCase(); state.specialShown=24; renderSpecials(); });
 document.getElementById("special-cat").addEventListener("change",function(e){ state.specialCat=e.target.value; state.specialShown=24; renderSpecials(); });
 document.getElementById("special-more").addEventListener("click",function(){ state.specialShown+=24; renderSpecials(); });
+
+var chatContext={productSlug:null,store:null};
+var CHAT_ALIASES={
+  "coke-30":["coca cola","coke","cola cans","soft drink cans"],
+  "huggies-size4":["huggies","huggies nappies","nappies","nappy"],
+  "curash-wipes-240":["curash","baby wipes","wipes","wipe"],
+  "finish-34":["finish","dishwasher tablets","dishwashing tablets","dish tabs","dishwashing"],
+  "omo-2l":["omo","laundry liquid","washing liquid","laundry detergent"],
+  "moccona-400":["moccona","coffee","instant coffee"],
+  "cadbury-180":["cadbury","dairy milk","chocolate block","chocolate"],
+  "timtam-200":["tim tam","tim tams","arnotts","biscuits"],
+  "quilton-20":["quilton","toilet paper","toilet tissue","loo paper"],
+  "weetbix-12":["weet bix","weetbix","cereal"],
+  "milo-1kg":["milo"],
+  "pantene-650":["pantene","shampoo"],
+  "colgate-200":["colgate","toothpaste"],
+  "pineocleen-500":["pine o cleen","bathroom spray","bathroom cleaner"],
+  "doritos-170":["doritos","corn chips","chips","chip"],
+  "morningfresh-900":["morning fresh","dishwashing liquid","dish liquid","dishwashing"],
+  "bega-470":["bega","peanut butter"],
+  "vegemite-380":["vegemite"],
+  "mamia-size4-50":["mamia nappies","aldi nappies","nappies","nappy"],
+  "mamia-wipes-480":["mamia wipes","aldi wipes","wipes","wipe"]
+};
+function normalizeText(s){
+  var out=String(s||"").toLowerCase();
+  if(out.normalize) out=out.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  return out.replace(/&/g," and ").replace(/[^a-z0-9$]+/g," ").replace(/\s+/g," ").trim();
+}
+function hasPhrase(q,phrase){ return (" "+q+" ").indexOf(" "+phrase+" ")!==-1; }
+function detectChatStore(q){
+  var options=[
+    {id:"woolworths",words:["woolworths","woolies","woolworth"]},
+    {id:"coles",words:["coles"]},
+    {id:"aldi",words:["aldi"]},
+    {id:"amazon",words:["amazon"]}
+  ],found=null;
+  options.forEach(function(opt){
+    opt.words.forEach(function(word){
+      var pos=(" "+q+" ").indexOf(" "+word+" ");
+      if(pos!==-1&&(!found||pos<found.pos)) found={id:opt.id,pos:pos};
+    });
+  });
+  return found?found.id:null;
+}
+function findChatProducts(q){
+  var tokens=q.split(" "),ignore={pack:1,size:1,original:1,classic:1,fragrance:1,free:1,ultimate:1,style:1,king:1,aldi:1};
+  return PRODUCTS.map(function(p){
+    var score=0;
+    (CHAT_ALIASES[p.slug]||[]).forEach(function(alias){ if(hasPhrase(q,alias)) score+=80+alias.length; });
+    var nameTokens=normalizeText(p.name).split(" "),seen={};
+    nameTokens.forEach(function(token,index){
+      if(token.length<3||ignore[token]||seen[token]) return;
+      seen[token]=1;
+      if(tokens.indexOf(token)!==-1) score+=(index===0?22:(token.length>=6?18:12));
+    });
+    normalizeText(p.category).split(" ").forEach(function(token){
+      if(token.length>=4&&tokens.indexOf(token)!==-1) score+=4;
+    });
+    normalizeText(p.name+" "+p.sizeLabel).split(" ").forEach(function(token){
+      if(token&&token!=="x"&&token!=="pack"&&token!=="size"&&/\d/.test(token)&&tokens.indexOf(token)!==-1) score+=12;
+    });
+    return {p:p,score:score};
+  }).filter(function(match){ return match.score>=18; })
+    .sort(function(a,b){ return b.score-a.score||a.p.name.localeCompare(b.p.name); });
+}
+function chatPriceRows(p){
+  return STORES.filter(function(s){ return p.prices[s.id]!=null; })
+    .map(function(s){ return {store:s.id,cents:p.prices[s.id]}; })
+    .sort(function(a,b){ return a.cents-b.cents; });
+}
+function chatPredictionSentence(p,storeId){
+  var current=p.prices[storeId],name=esc(storeName(storeId));
+  if(storeId==="aldi"||storeId==="amazon"){
+    return "I do not track a sale cycle for "+esc(p.name)+" at "+name+". "
+      +(current!=null?"The tracked price there is <strong>"+money(current)+"</strong>.":"It is not tracked at "+name+" in the sources checked.")
+      +(storeId==="amazon"?" Amazon prices can also change with Subscribe and Save, so check the listing before ordering.":"");
+  }
+  var last=storeId==="woolworths"?p.lastWoolworths:p.lastColes;
+  var usual=p.specialCents?" Its usual special is about <strong>"+money(p.specialCents)+"</strong>.":" I do not have a usual special price tracked for it.";
+  if(last==null){
+    return "I do not have a clear last-special date for "+esc(p.name)+" at "+name+" in this snapshot, so I cannot honestly pin the next week."+usual
+      +(p.cycleWeeks?" The rough cycle estimate is every "+p.cycleWeeks+" weeks.":"")
+      +(current!=null?" The tracked "+name+" price is <strong>"+money(current)+"</strong>.":"");
+  }
+  if(last===0){
+    if(current!=null&&p.specialCents&&current<=p.specialCents*1.05){
+      return esc(p.name)+" is at or near its usual special at "+name+" now: <strong>"+money(current)+"</strong>."+usual+" This is the time to grab it before the catalogue turns over.";
+    }
+    return esc(p.name)+" was discounted in the current cycle at "+name+", but the tracked price is "
+      +(current!=null?"<strong>"+money(current)+"</strong>":"not listed")
+      +(p.specialCents?", above the usual special of <strong>"+money(p.specialCents)+"</strong>":"")
+      +". Check the shelf or catalogue before stocking up.";
+  }
+  var due=p.cycleWeeks-last;
+  if(due<=0){
+    return esc(p.name)+" looks <strong>due now</strong> at "+name+". Its last tracked special was "+last+(last===1?" week":" weeks")+" ago, past the usual "+p.cycleWeeks+"-week cycle, so this week or next is the likely window."+usual
+      +(current!=null?" The tracked price is <strong>"+money(current)+"</strong>.":"");
+  }
+  if(due===1){
+    return esc(p.name)+" is <strong>likely to be discounted next week</strong> at "+name+". It usually drops about every "+p.cycleWeeks+" weeks and was last on special "+last+(last===1?" week":" weeks")+" ago."+usual
+      +(current!=null?" The tracked price is <strong>"+money(current)+"</strong>.":"");
+  }
+  return esc(p.name)+" is likely to be discounted at "+name+" in <strong>about "+due+" weeks</strong>. It usually drops about every "+p.cycleWeeks+" weeks and was last on special "+last+" weeks ago."+usual
+    +(current!=null?" The tracked price is <strong>"+money(current)+"</strong>.":"");
+}
+function chatBuyAdvice(p){
+  var best=bestFor(p);
+  if(!best) return "I do not have a tracked price for it yet.";
+  if(p.specialCents&&best.cents<=p.specialCents*1.05){
+    return "My call: <strong>grab it now</strong> at "+esc(storeName(best.store))+" for "+money(best.cents)+", because that is at or near its usual special.";
+  }
+  if(p.specialCents&&best.cents>p.specialCents*1.2&&p.cycleWeeks<=4){
+    return "My call: <strong>buy one only if you need it, then wait</strong>. The best tracked price is "+money(best.cents)+" at "+esc(storeName(best.store))+", well above the usual special of "+money(p.specialCents)+".";
+  }
+  if(!p.specialCents){
+    return "My call: buy it where it is cheapest or where you already are. I do not track a regular special cycle for this one.";
+  }
+  return "My call: the best tracked price is <strong>"+money(best.cents)+"</strong> at "+esc(storeName(best.store))+". That is fair if you need it now, while the usual special is "+money(p.specialCents)+".";
+}
+function chatRelatedSpecials(p){
+  var brand=normalizeText(p.name).split(" ")[0];
+  if(brand.length<4) return [];
+  return SPECIALS.map(function(sp,index){ return {sp:sp,index:index}; })
+    .filter(function(item){ return normalizeText(item.sp.name).split(" ").indexOf(brand)!==-1; })
+    .slice(0,2);
+}
+function chatProductActions(p){
+  return '<div class="chat-actions">'
+    +'<button type="button" class="btn primary" data-add="'+esc(p.slug)+'">Add to list</button>'
+    +'<button type="button" class="btn" data-chat-q="When will '+esc(p.name)+' be on sale?">When on sale?</button>'
+    +'<button type="button" class="btn" data-chat-q="Is there a cheaper swap for '+esc(p.name)+'?" >Swap ideas</button>'
+    +'</div>';
+}
+function chatProductAnswer(matches,q,storeId){
+  var wantsWhen=/\b(when|next|due|sale|special|discount|stock up|wait|buy now|should i buy|grab)\b/.test(q);
+  var wantsSwap=/\b(swap|alternative|instead|cheaper option|substitute)\b/.test(q);
+  if(matches.length>1&&matches[1].score>=60&&matches[0].score-matches[1].score<=12){
+    var shown=matches.slice(0,3);
+    chatContext.productSlug=null;
+    return "<p>I track a few matches for that. Here is the short version:</p><ul>"
+      +shown.map(function(match){
+        var p=match.p,best=bestFor(p);
+        return "<li><strong>"+esc(p.name)+"</strong> ("+esc(p.sizeLabel)+"): "
+          +(best?"cheapest at "+esc(storeName(best.store))+" for <strong>"+money(best.cents)+"</strong>.":"no tracked price.")
+          +(wantsWhen&&storeId?" "+chatPredictionSentence(p,storeId):"")
+          +"</li>";
+      }).join("")
+      +"</ul><p>Tell me the brand or store and I can narrow it down.</p>"
+      +'<div class="chat-actions">'+shown.map(function(match){
+          return '<button type="button" class="btn" data-add="'+esc(match.p.slug)+'">Add '+esc(match.p.name)+'</button>';
+        }).join("")+"</div>";
+  }
+  var p=matches[0].p,best=bestFor(p),rows=chatPriceRows(p);
+  chatContext.productSlug=p.slug;
+  if(storeId) chatContext.store=storeId;
+  var html="<p><strong>"+esc(p.name)+"</strong> <span class=\"small\">"+esc(p.sizeLabel)+" · "+esc(p.category)+"</span></p>";
+  if(wantsSwap){
+    html+="<p>"+(p.alternativeNote?esc(p.alternativeNote):"I do not have a specific swap note for this one yet.")+"</p>";
+    if(best) html+="<p>The tracked product itself is cheapest at <strong>"+esc(storeName(best.store))+"</strong> for <strong>"+money(best.cents)+"</strong>.</p>";
+  }else if(wantsWhen){
+    if(storeId){
+      html+="<p>"+chatPredictionSentence(p,storeId)+"</p>";
+    }else{
+      html+="<p>"+chatPredictionSentence(p,"woolworths")+"</p>";
+      html+="<p>"+chatPredictionSentence(p,"coles")+"</p>";
+    }
+    html+="<p>"+chatBuyAdvice(p)+"</p>";
+  }else{
+    if(storeId){
+      var storePrice=p.prices[storeId];
+      html+="<p>At "+esc(storeName(storeId))+", "
+        +(storePrice!=null?"the tracked price is <strong>"+money(storePrice)+"</strong>.":"I do not have a tracked price in the sources checked.")
+        +"</p>";
+    }
+    if(rows.length){
+      html+="<ul>"+rows.map(function(row){
+        return "<li>"+esc(storeName(row.store))+": <strong>"+money(row.cents)+"</strong>"
+          +(best&&row.store===best.store?" (cheapest tracked)":"")+"</li>";
+      }).join("")+"</ul>";
+      var missing=STORES.filter(function(s){ return p.prices[s.id]==null; });
+      if(missing.length) html+="<p class=\"small\">Not tracked at "+missing.map(function(s){return esc(s.name);}).join(", ")+" in the sources checked.</p>";
+    }else{
+      html+="<p>I do not have a tracked price for it yet.</p>";
+    }
+    if(p.specialCents) html+="<p>Its usual special is about <strong>"+money(p.specialCents)+"</strong>"+(p.cycleWeeks?", roughly every "+p.cycleWeeks+" weeks":"")+".</p>";
+    html+="<p>"+chatBuyAdvice(p)+"</p>";
+  }
+  var related=chatRelatedSpecials(p);
+  if(related.length&&/\b(special|specials|catalogue|sale|deal|deals)\b/.test(q)){
+    html+="<p><strong>Catalogue note:</strong> "+related.map(function(item){
+      return esc(item.sp.name)+" is "+money(item.sp.priceCents)+" at "+esc(storeName(item.sp.store));
+    }).join("; ")+". Check the size, because it may not be the same pack.</p>";
+  }
+  return html+chatProductActions(p);
+}
+function chatSpecialMatches(q,storeId,budgetCents){
+  var stop={what:1,which:1,show:1,list:1,find:1,any:1,are:1,the:1,on:1,special:1,specials:1,sale:1,half:1,price:1,prices:1,at:1,this:1,week:1,catalogue:1,deal:1,deals:1,best:1,biggest:1,discount:1,discounts:1,under:1,below:1,less:1,than:1,for:1,me:1,please:1,coles:1,woolworths:1,woolies:1,aldi:1,amazon:1,current:1,currently:1,now:1,grocery:1,groceries:1};
+  var tokens=q.split(" ").filter(function(token){ return token.length>=3&&!stop[token]&&token.charAt(0)!=="$"; });
+  var phrase=tokens.join(" ");
+  return SPECIALS.map(function(sp,index){
+    var score=0,name=normalizeText(sp.name),category=normalizeText(sp.category);
+    if(phrase&&name.indexOf(phrase)!==-1) score+=40;
+    tokens.forEach(function(token){
+      if(name.split(" ").indexOf(token)!==-1) score+=12;
+      else if(name.indexOf(token)!==-1) score+=7;
+      if(category.split(" ").indexOf(token)!==-1) score+=5;
+    });
+    var discount=sp.wasCents?1-sp.priceCents/sp.wasCents:0;
+    return {sp:sp,index:index,score:score,discount:discount,saving:sp.wasCents?sp.wasCents-sp.priceCents:0};
+  }).filter(function(item){
+    if(storeId&&item.sp.store!==storeId) return false;
+    if(budgetCents!=null&&item.sp.priceCents>budgetCents) return false;
+    return tokens.length?item.score>=12:true;
+  }).sort(function(a,b){
+    return b.score-a.score||b.discount-a.discount||b.saving-a.saving||a.sp.priceCents-b.sp.priceCents;
+  });
+}
+function chatSpecialAnswer(q,storeId,budgetCents){
+  if(storeId) chatContext.store=storeId;
+  if(storeId==="woolworths"){
+    var wooliesDeals=PRODUCTS.filter(function(p){
+      return p.prices.woolworths!=null&&p.regularCents&&p.prices.woolworths<p.regularCents;
+    }).sort(function(a,b){ return (b.regularCents-b.prices.woolworths)-(a.regularCents-a.prices.woolworths); }).slice(0,5);
+    return "<p>Woolworths catalogue specials for 16 to 22 Dec are not loaded on this page. Woolworths online shopping was down when the snapshot was checked, so I will not invent a list.</p>"
+      +(wooliesDeals.length?"<p>Tracked Woolworths prices that are below regular price include:</p><ul>"
+        +wooliesDeals.map(function(p){ return "<li><strong>"+esc(p.name)+"</strong>: "+money(p.prices.woolworths)+" (regular "+money(p.regularCents)+")</li>"; }).join("")
+        +"</ul>":"")
+      +"<p>Coles and ALDI catalogue specials are loaded if you want those instead.</p>";
+  }
+  if(storeId==="amazon"){
+    var amazonDeals=PRODUCTS.filter(function(p){
+      var best=bestFor(p); return best&&best.store==="amazon";
+    }).sort(function(a,b){ return a.prices.amazon-b.prices.amazon; }).slice(0,5);
+    return "<p>I do not have an Amazon catalogue list loaded. From the tracked products, Amazon AU is currently cheapest for:</p><ul>"
+      +amazonDeals.map(function(p){ return "<li><strong>"+esc(p.name)+"</strong>: "+money(p.prices.amazon)+"</li>"; }).join("")
+      +"</ul><p>Some Amazon prices are Subscribe and Save, and delivery costs are not included in the split.</p>";
+  }
+  var matches=chatSpecialMatches(q,storeId,budgetCents);
+  if(!matches.length){
+    return "<p>I could not find a loaded catalogue special matching that"
+      +(storeId?" at "+esc(storeName(storeId)):"")
+      +(budgetCents!=null?" under "+money(budgetCents):"")
+      +". The loaded list is Coles half-price items and ALDI Special Buys for the catalogue week from Wed 16 Dec 2026.</p>"
+      +"<p>Try a product word such as chocolate, coffee, sunscreen or cleaning, or browse the specials section below.</p>"
+      +'<div class="chat-actions"><a class="btn" href="#specials" data-chat-jump>Browse specials</a></div>';
+  }
+  var wantsBest=/\b(best|biggest|top)\b/.test(q);
+  var shown=matches.slice(0,5);
+  var intro;
+  if(storeId==="coles") intro="Here are "+(wantsBest?"the biggest Coles discounts I can see":"Coles specials that match")+" in the loaded catalogue, valid Wed 16 to Thu 24 Dec 2026:";
+  else if(storeId==="aldi") intro="Here are ALDI Special Buys that match, on sale from Wed 16 Dec 2026 while stocks last:";
+  else intro="Here are matching catalogue specials from the loaded Coles and ALDI lists for the week from Wed 16 Dec 2026:";
+  if(budgetCents!=null) intro="Here are matching specials at or under "+money(budgetCents)+":";
+  return "<p>"+intro+"</p><ul>"+shown.map(function(item){
+      var sp=item.sp,off=sp.wasCents?Math.round(item.discount*100):null;
+      return "<li><strong>"+esc(sp.name)+"</strong><br>"+esc(storeName(sp.store))+" · "+esc(sp.category)+" · <strong>"+money(sp.priceCents)+"</strong>"
+        +(sp.wasCents?" (was "+money(sp.wasCents)+(off?", "+off+"% off":"")+")":"")
+        +' <button type="button" class="btn" data-special="'+item.index+'">Add</button></li>';
+    }).join("")+"</ul>"
+    +(matches.length>shown.length?"<p class=\"small\">There are "+matches.length+" matches in total. Search the specials section for the full list.</p>":"")
+    +'<div class="chat-actions"><a class="btn" href="#specials" data-chat-jump>Browse all specials</a></div>';
+}
+function chatListAnswer(){
+  var c=compute();
+  if(!c.lines.length){
+    return "<p>Your list is empty right now. Add items from Compare prices or This week's specials, then ask me again and I will check the split.</p>"
+      +'<div class="chat-actions"><a class="btn" href="#compare" data-chat-jump>Compare prices</a><a class="btn" href="#specials" data-chat-jump>Browse specials</a></div>';
+  }
+  var qty=c.lines.reduce(function(total,l){ return total+l.qty; },0);
+  var saving=c.bestSingle?c.bestSingle.cents-c.split:null;
+  var html="<p>Your list has <strong>"+c.lines.length+" different items</strong> ("+qty+" items in total). Buying each at its cheapest tracked store comes to <strong>"+money(c.split)+"</strong>.</p>";
+  if(c.bestSingle){
+    html+="<p>The cheapest single shop is "+esc(storeName(c.bestSingle.store))+" at "+money(c.bestSingle.cents)+", so splitting saves <strong>"+money(saving)+"</strong>. "
+      +(saving>=state.thresholdCents
+        ?"That clears your "+money(state.thresholdCents)+" threshold, so I would split it."
+        :"That does not clear your "+money(state.thresholdCents)+" threshold, so one shop is probably the better use of your time.")
+      +"</p>";
+  }else{
+    html+="<p>No single store carries everything on your list at tracked prices, so there is no honest one-shop comparison.</p>";
+  }
+  var used=STORES.filter(function(s){ return c.byStore[s.id].items.length; });
+  html+="<ul>"+used.map(function(s){
+    var b=c.byStore[s.id];
+    return "<li><strong>"+esc(s.name)+"</strong>: "+money(b.total)+" for "+b.items.length+(b.items.length===1?" item":" items")+"</li>";
+  }).join("")+"</ul>";
+  html+='<div class="chat-actions"><a class="btn primary" href="#split" data-chat-jump>See my split</a><button type="button" class="btn" data-chat-q="What should I grab now and what should I wait for?">Grab or wait?</button></div>';
+  return html;
+}
+function chatGrabWaitAnswer(){
+  var c=compute(),grab=[],wait=[];
+  var source=c.lines.length?c.lines.map(function(l){return l.p;}):PRODUCTS;
+  source.forEach(function(p){
+    var best=bestFor(p); if(!best||!p.specialCents) return;
+    if(best.cents<=p.specialCents*1.05) grab.push({p:p,best:best});
+    else if(best.cents>p.specialCents*1.2&&p.cycleWeeks<=4) wait.push({p:p,best:best});
+  });
+  function list(items,empty){
+    if(!items.length) return "<p>"+empty+"</p>";
+    return "<ul>"+items.slice(0,5).map(function(item){
+      return "<li><strong>"+esc(item.p.name)+"</strong>: "+money(item.best.cents)+" at "+esc(storeName(item.best.store))
+        +" (usual special "+money(item.p.specialCents)+")</li>";
+    }).join("")+"</ul>";
+  }
+  return "<p><strong>Grab now</strong>"+(c.lines.length?" from your list":" from the tracked catalogue")+":</p>"
+    +list(grab,"Nothing is at its usual special price right now.")
+    +"<p><strong>Wait if you can:</strong></p>"
+    +list(wait,"Nothing obvious is worth waiting on at these prices.");
+}
+function chatCategoryAnswer(q){
+  var categories=["baby","cleaning","snacks","pantry","drinks","personal care","laundry","household"];
+  var category=null;
+  categories.forEach(function(cat){ if(hasPhrase(q,cat)) category=cat; });
+  if(!category) return null;
+  var items=PRODUCTS.filter(function(p){ return normalizeText(p.category)===category; });
+  if(!items.length) return null;
+  return "<p>Here is what I track in <strong>"+esc(items[0].category)+"</strong>:</p><ul>"
+    +items.map(function(p){
+      var best=bestFor(p);
+      return "<li><strong>"+esc(p.name)+"</strong> ("+esc(p.sizeLabel)+"): "
+        +(best?"cheapest at "+esc(storeName(best.store))+" for "+money(best.cents):"no tracked price")
+        +(p.specialCents?"; usual special "+money(p.specialCents):"")+"</li>";
+    }).join("")+"</ul><p>Ask about one by name for sale timing or swap ideas.</p>";
+}
+function answerChatQuestion(raw){
+  var q=normalizeText(raw),storeId=detectChatStore(q);
+  if(!q) return "<p>Ask me about a product, a special, or your list.</p>";
+  if(/^(hi|hello|hey|gday|good morning|good afternoon)\b/.test(q)&&q.split(" ").length<=5){
+    return "<p>Hi. Ask me where a product is cheapest, when it may be on sale, what specials are loaded, or whether your split is worth it.</p>";
+  }
+  if(/\b(thank|thanks|cheers)\b/.test(q)&&q.split(" ").length<=6){
+    return "<p>You are welcome. Ask me about another product whenever you are ready.</p>";
+  }
+  if(/\b(what can you do|help|examples|how do i use you)\b/.test(q)){
+    return "<p>I can answer from the data on this page:</p><ul>"
+      +"<li>Where a tracked product is cheapest</li>"
+      +"<li>When it may next be on sale at Woolworths or Coles</li>"
+      +"<li>Which Coles or ALDI specials match a search</li>"
+      +"<li>Whether your current split beats one shop</li>"
+      +"<li>What to grab now, wait for, or swap</li></ul>"
+      +"<p>I cannot check live shelf prices or products that are not loaded here, and I will say so when the data is not there.</p>";
+  }
+  if(/\b(who are you|are you ai|are you a bot|chatgpt)\b/.test(q)){
+    return "<p>I am the built-in assistant for this test page. I answer from the tracked prices, sale cycles and catalogue specials loaded here, rather than checking the internet live.</p>";
+  }
+  if(/\b(live prices|real time|up to date|how old|when were prices|price date|sources|where does.*data)\b/.test(q)){
+    return "<p>Prices are a dated snapshot, not live pricing. Tracked prices were checked from 1 to 15 Dec 2026 and each one shows its source in Compare prices. Catalogue specials are for the week from Wed 16 Dec 2026: Coles to Thu 24 Dec and ALDI Special Buys from 16 Dec while stocks last.</p><p>Always check the shelf price before you buy.</p>";
+  }
+  if(/\b(delivery|petrol|fuel|travel cost|fees|postage)\b/.test(q)){
+    return "<p>The split total is product prices only. It does not include petrol, delivery, Amazon postage or your time. That is why the page has a threshold: set the saving that makes an extra trip worth it for you.</p>";
+  }
+  if(/\b(save my list|saved|account|sign up|log in|login)\b/.test(q)){
+    return "<p>Your list lives only in this browser tab and resets when you close it. Use Copy my split list in the Your split section if you want to keep or send the list.</p>";
+  }
+  if(/\b(feedback|report|price is wrong|wrong price|update.*price|change.*price)\b/.test(q)){
+    return "<p>If a price looks wrong, tap that price in Compare prices and type the price you saw. The split recalculates straight away. You can also copy feedback from the bottom of the page and send it to whoever shared the link.</p>"
+      +'<div class="chat-actions"><a class="btn" href="#compare" data-chat-jump>Compare prices</a><a class="btn" href="#feedback" data-chat-jump>Feedback</a></div>';
+  }
+  if(/\b(paste|import).*(list|groceries|shopping)|\badd (my |the )?(whole|full) list\b/.test(q)){
+    return "<p>Use <strong>Paste your grocery list</strong> at the top of the page. Paste one item per line, with quantities such as “2 x Coke 30 pack”, then tap Match and add to my list.</p><p>I will match tracked products and catalogue specials, and the report will clearly list anything that needs a closer look or cannot be matched.</p>"
+      +'<div class="chat-actions"><a class="btn primary" href="#paste" data-chat-jump>Paste my list</a></div>';
+  }
+  if(/\b(how does.*split|how.*work|explain.*split|what is this)\b/.test(q)){
+    return "<p>Add your groceries and the page assigns each item to the cheapest tracked store. It then compares that split total with the cheapest single shop that carries everything on your list.</p><p>If the saving clears your threshold, splitting is worth it. If not, one shop wins once your time and petrol count.</p>";
+  }
+  var amountMatch=q.match(/\$\s*(\d+(?:\.\d{1,2})?)/)||q.match(/\b(?:to|at least|under|below|max|maximum)\s+(\d+(?:\.\d{1,2})?)\b/);
+  var amountCents=amountMatch?Math.round(parseFloat(amountMatch[1])*100):null;
+  if(/\b(preferred store|prefer)\b/.test(q)){
+    if(storeId==="woolworths"||storeId==="coles"){
+      state.preferred=storeId; chatContext.store=storeId; render();
+      return "<p>Done. Your preferred store is now <strong>"+esc(storeName(storeId))+"</strong>, and the sale predictions have updated.</p>";
+    }
+    if(storeId){
+      return "<p>Preferred store can be Woolworths or Coles, because those are the two chains with tracked sale cycles. Your current preferred store is <strong>"+esc(storeName(state.preferred))+"</strong>.</p>";
+    }
+    return "<p>Your preferred store is <strong>"+esc(storeName(state.preferred))+"</strong>. Say “set my preferred store to Coles” and I will change it.</p>";
+  }
+  if(/\b(threshold|extra trip|worth it if i save|save at least)\b/.test(q)&&amountCents!=null&&/\b(set|change|make|to|at least)\b/.test(q)){
+    state.thresholdCents=amountCents; render();
+    return "<p>Done. An extra trip now needs to save at least <strong>"+money(amountCents)+"</strong> before the page calls it worth it.</p>"+chatListAnswer();
+  }
+  if(/^(please )?(clear|empty) (my |the )?list\b/.test(q)){
+    state.list={}; render();
+    return "<p>Done. Your list is clear. You can add items from Compare prices or This week's specials.</p>";
+  }
+  if(/\b(reset|restore).*(basket|list|sample)\b/.test(q)){
+    resetList(); render();
+    return "<p>Done. The sample basket is back.</p>"+chatListAnswer();
+  }
+  var matches=findChatProducts(q);
+  if(!matches.length&&chatContext.productSlug&&/\b(it|that|there|this one|what about|when|price|cheapest|add|remove)\b/.test(q)){
+    var lastProduct=product(chatContext.productSlug);
+    if(lastProduct) matches=[{p:lastProduct,score:100}];
+  }
+  if(!storeId&&chatContext.store&&/\b(there|that store|same store)\b/.test(q)) storeId=chatContext.store;
+  if(/^(please )?add\b/.test(q)||/\badd\b.*\bto (my |the )?list\b/.test(q)){
+    if(matches.length){
+      var addProduct=matches[0].p;
+      state.list[addProduct.slug]=(state.list[addProduct.slug]||0)+1;
+      chatContext.productSlug=addProduct.slug; render();
+      return "<p>Added <strong>"+esc(addProduct.name)+"</strong> to your list. You now have "+state.list[addProduct.slug]+" on the list.</p>"+chatListAnswer();
+    }
+    var addSpecials=chatSpecialMatches(q,storeId,null);
+    if(addSpecials.length){
+      var specialIndex=addSpecials[0].index;
+      setTimeout(function(){
+        var button=document.querySelector('[data-special="'+specialIndex+'"]');
+        if(button) button.click();
+      },0);
+      return "<p>Adding <strong>"+esc(addSpecials[0].sp.name)+"</strong> from "+esc(storeName(addSpecials[0].sp.store))+" at "+money(addSpecials[0].sp.priceCents)+". Check Your split for the updated total.</p>";
+    }
+    return "<p>I could not match that to a tracked product or loaded special. Try the brand name, or add it yourself with prices you have seen.</p>"
+      +'<div class="chat-actions"><a class="btn" href="#add" data-chat-jump>Add your own item</a></div>';
+  }
+  if(/^(please )?(remove|delete|take off)\b/.test(q)&&matches.length){
+    var removeProduct=matches[0].p;
+    delete state.list[removeProduct.slug]; render();
+    return "<p>Removed <strong>"+esc(removeProduct.name)+"</strong> from your list.</p>"+chatListAnswer();
+  }
+  if(/\b(my list|my split|split worth|worth splitting|total|saving|how much.*save|which stores|where should i buy)\b/.test(q)&&!matches.length){
+    return chatListAnswer();
+  }
+  if(/\b(grab now|wait for|stock up|what should i buy)\b/.test(q)&&!matches.length){
+    return chatGrabWaitAnswer();
+  }
+  if(/\b(biggest saving|best saving|save the most)\b/.test(q)&&!matches.length){
+    var c=compute();
+    if(c.lines.length){
+      var bestLine=c.lines.slice().sort(function(a,b){
+        return ((b.p.regularCents||b.best.cents)-b.best.cents)*b.qty-((a.p.regularCents||a.best.cents)-a.best.cents)*a.qty;
+      })[0];
+      return "<p>On your list, the biggest saving against regular price is <strong>"+esc(bestLine.p.name)+"</strong>: "+money(bestLine.best.cents)+" at "+esc(storeName(bestLine.best.store))
+        +" instead of "+money(bestLine.p.regularCents)+" regular price, times "+bestLine.qty+".</p>"+chatListAnswer();
+    }
+    return chatGrabWaitAnswer();
+  }
+  var asksSpecials=/\b(special|specials|half price|catalogue|deals|on sale now|this week)\b/.test(q);
+  var asksWhen=/\b(when|next|due|will|going to)\b/.test(q);
+  var asksProductDetail=/\b(where|cheapest|price|how much|swap|alternative|wait|buy|stock)\b/.test(q);
+  if(asksSpecials&&(!matches.length||(/^(what|show|list|find|any)\b/.test(q)&&!asksWhen&&!asksProductDetail))){
+    return chatSpecialAnswer(q,storeId,/\b(under|below|less than|max|maximum)\b/.test(q)?amountCents:null);
+  }
+  if(matches.length){
+    return chatProductAnswer(matches,q,storeId);
+  }
+  var categoryAnswer=chatCategoryAnswer(q);
+  if(categoryAnswer) return categoryAnswer;
+  if(asksSpecials||storeId){
+    return chatSpecialAnswer(q,storeId,/\b(under|below|less than|max|maximum)\b/.test(q)?amountCents:null);
+  }
+  var fallbackSpecials=chatSpecialMatches(q,null,null);
+  if(fallbackSpecials.length&&fallbackSpecials[0].score>=24){
+    return "<p>I do not track that as a regular product, but it appears in the loaded catalogue specials:</p>"
+      +chatSpecialAnswer(q,null,null);
+  }
+  return "<p>I do not have data for that on this page, so I will not guess. I know the 20 tracked products, the loaded Coles and ALDI specials, sale timing for Woolworths and Coles, and your current split.</p>"
+    +"<p>Try a brand name such as Finish, Coke, Huggies or Moccona, or add your own item with prices you have seen.</p>"
+    +'<div class="chat-actions"><button type="button" class="btn" data-chat-q="What can you do?">What can you answer?</button><a class="btn" href="#add" data-chat-jump>Add your own item</a></div>';
+}
+function appendChatMessage(role,content,isHtml){
+  var box=document.getElementById("chat-messages");
+  var msg=document.createElement("div");
+  msg.className="chat-msg "+role;
+  if(isHtml) msg.innerHTML=content;
+  else msg.textContent=content;
+  box.appendChild(msg);
+  box.scrollTop=box.scrollHeight;
+  return msg;
+}
+function askChatQuestion(text){
+  var clean=String(text||"").trim();
+  if(!clean) return;
+  appendChatMessage("user",clean,false);
+  var typing=appendChatMessage("bot",'<span class="chat-typing" aria-label="Assistant is typing"><i></i><i></i><i></i></span>',true);
+  setTimeout(function(){
+    typing.innerHTML=answerChatQuestion(clean);
+    var box=document.getElementById("chat-messages");
+    box.scrollTop=box.scrollHeight;
+  },260);
+}
+function setChatOpen(open){
+  var panel=document.getElementById("chat-panel");
+  var launcher=document.getElementById("chat-launcher");
+  panel.hidden=!open;
+  launcher.setAttribute("aria-expanded",open?"true":"false");
+  if(open){
+    document.getElementById("chat-input").focus();
+    var box=document.getElementById("chat-messages");
+    box.scrollTop=box.scrollHeight;
+  }else{
+    launcher.focus();
+  }
+}
+document.getElementById("chat-launcher").addEventListener("click",function(){
+  setChatOpen(document.getElementById("chat-panel").hidden);
+});
+document.getElementById("chat-close").addEventListener("click",function(){ setChatOpen(false); });
+document.querySelectorAll("[data-open-chat]").forEach(function(button){
+  button.addEventListener("click",function(){ setChatOpen(true); });
+});
+document.getElementById("chat-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var input=document.getElementById("chat-input");
+  askChatQuestion(input.value);
+  input.value="";
+  input.focus();
+});
+document.getElementById("chat-panel").addEventListener("click",function(e){
+  var question=e.target.closest("[data-chat-q]");
+  if(question){ askChatQuestion(question.getAttribute("data-chat-q")); return; }
+  if(e.target.closest("[data-chat-jump]")) setChatOpen(false);
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&!document.getElementById("chat-panel").hidden) setChatOpen(false);
+});
+
+function parsePasteLine(raw){
+  var original=String(raw||"").trim();
+  var text=original.replace(/^[-*•·]\s*/,"").replace(/^\d+[.)]\s*/,"").trim();
+  var qty=1,match;
+  var words={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
+  if((match=text.match(/^(\d{1,2})\s*[x×]\s*(.+)$/i))){
+    qty=parseInt(match[1],10); text=match[2].trim();
+  }else if((match=text.match(/^(.+?)\s*[x×]\s*(\d{1,2})$/i))){
+    text=match[1].trim(); qty=parseInt(match[2],10);
+  }else if((match=text.match(/^(one|two|three|four|five|six|seven|eight|nine|ten)\s+(.+)$/i))){
+    qty=words[match[1].toLowerCase()]; text=match[2].trim();
+  }else if((match=text.match(/^(\d{1,2})\s+(.+)$/))&&parseInt(match[1],10)<=20&&!/^(ply|litre|liter|kg|g|ml|pack|size)\b/i.test(match[2])){
+    qty=parseInt(match[1],10); text=match[2].trim();
+  }else if((match=text.match(/^(.+?)\s*[-:]\s*(\d{1,2})$/))){
+    text=match[1].trim(); qty=parseInt(match[2],10);
+  }
+  text=text.replace(/\s+\$\d+(?:\.\d{1,2})?$/,"").trim();
+  if(!qty||qty<1) qty=1;
+  if(qty>99) qty=99;
+  return {original:original,text:text,qty:qty};
+}
+function pasteStem(token){
+  if(token.length>4&&/ies$/.test(token)) return token.slice(0,-3)+"y";
+  if(token.length>4&&/es$/.test(token)) return token.slice(0,-2);
+  if(token.length>3&&/s$/.test(token)) return token.slice(0,-1);
+  return token;
+}
+function pasteTokens(text){
+  var stop={the:1,and:1,or:1,of:1,for:1,please:1,buy:1,get:1,need:1,x:1,pack:1,size:1};
+  var seen={},out=[];
+  normalizeText(text).split(" ").forEach(function(token){
+    if(!token||stop[token]) return;
+    var stem=pasteStem(token);
+    if(!seen[stem]){ seen[stem]=1; out.push(stem); }
+  });
+  return out;
+}
+function pasteCandidateLabel(candidate){
+  if(candidate.type==="product"){
+    var best=bestFor(candidate.p);
+    if(!best) return candidate.p.name+" ("+candidate.p.sizeLabel+")";
+    var ties=STORES.filter(function(s){ return candidate.p.prices[s.id]===best.cents; })
+      .map(function(s){ return s.name; }).join(" or ");
+    return candidate.p.name+" ("+candidate.p.sizeLabel+"), "+money(best.cents)+" at "+ties;
+  }
+  return candidate.sp.name+", "+money(candidate.sp.priceCents)+" at "+storeName(candidate.sp.store)
+    +(candidate.sp.wasCents?" (was "+money(candidate.sp.wasCents)+")":"");
+}
+function matchPasteLine(line){
+  var q=normalizeText(line.text),tokens=pasteTokens(line.text),byKey={};
+  function keep(candidate){
+    var key=candidate.type==="product"?"p:"+candidate.p.slug:"s:"+candidate.index;
+    if(!byKey[key]||candidate.score>byKey[key].score) byKey[key]=candidate;
+  }
+  findChatProducts(q).forEach(function(match){
+    keep({type:"product",p:match.p,score:match.score});
+  });
+  var meaningful=tokens.filter(function(token){ return !/^\d+$/.test(token); });
+  SPECIALS.forEach(function(sp,index){
+    var specialTokens=pasteTokens(sp.name),matched=0,numericMatched=0;
+    meaningful.forEach(function(token){ if(specialTokens.indexOf(token)!==-1) matched++; });
+    tokens.forEach(function(token){
+      if(/^\d+$/.test(token)&&specialTokens.indexOf(token)!==-1) numericMatched++;
+    });
+    if(!matched) return;
+    var specialMeaningful=specialTokens.filter(function(token){ return !/^\d+$/.test(token); });
+    var coverageLine=meaningful.length?matched/meaningful.length:0;
+    var coverageSpecial=specialMeaningful.length?matched/specialMeaningful.length:0;
+    var score=coverageLine*70+coverageSpecial*25+matched*10+numericMatched*4;
+    if(meaningful.length>=2&&normalizeText(sp.name).indexOf(q)!==-1) score+=25;
+    if(sp.productSlug&&product(sp.productSlug)){
+      keep({type:"product",p:product(sp.productSlug),score:score});
+    }else{
+      keep({type:"special",sp:sp,index:index,score:score});
+    }
+  });
+  var candidates=Object.keys(byKey).map(function(key){ return byKey[key]; })
+    .filter(function(candidate){ return candidate.score>=75; })
+    .sort(function(a,b){ return b.score-a.score; });
+  if(!candidates.length) return {status:"unmatched",candidates:[]};
+  if(candidates.length>1&&candidates[0].score-candidates[1].score<=12){
+    return {status:"ambiguous",candidates:candidates.slice(0,4)};
+  }
+  return {status:"matched",candidates:[candidates[0]]};
+}
+function addPasteCandidate(candidate,qty){
+  if(candidate.type==="product"){
+    state.list[candidate.p.slug]=(state.list[candidate.p.slug]||0)+qty;
+  }else{
+    addSpecialToList(candidate.sp,qty);
+  }
+}
+function processPasteList(replace){
+  var raw=document.getElementById("paste-list").value;
+  var lines=raw.split(/\r?\n/).map(parsePasteLine).filter(function(line){ return line.text; });
+  var report=document.getElementById("paste-report");
+  if(!lines.length){
+    report.innerHTML='<p class="paste-summary">Paste at least one grocery item first. One item per line works best.</p>';
+    document.getElementById("paste-list").focus();
+    return;
+  }
+  if(replace) state.list={};
+  var matched=[],ambiguous=[],unmatched=[],addedItems=0;
+  lines.forEach(function(line){
+    var result=matchPasteLine(line);
+    if(result.status==="matched"){
+      addPasteCandidate(result.candidates[0],line.qty);
+      addedItems+=line.qty;
+      matched.push({line:line,candidate:result.candidates[0]});
+    }else if(result.status==="ambiguous"){
+      ambiguous.push({line:line,candidates:result.candidates});
+    }else{
+      unmatched.push(line);
+    }
+  });
+  render();
+  var html='<p class="paste-summary">'
+    +(replace?"Replaced your list. ":"")
+    +"Added "+matched.length+" matched "+(matched.length===1?"line":"lines")
+    +" ("+addedItems+" "+(addedItems===1?"item":"items")+") to your list. "
+    +ambiguous.length+" "+(ambiguous.length===1?"line needs":"lines need")+" a closer look. "
+    +unmatched.length+" "+(unmatched.length===1?"line was":"lines were")+" unmatched. "
+    +'Every pasted line is accounted for below.</p>';
+  if(matched.length){
+    html+="<h3>Matched and added</h3><ul>"+matched.map(function(item){
+      var candidate=item.candidate,unit=null;
+      if(candidate.type==="product"){ var best=bestFor(candidate.p); unit=best?best.cents:null; }
+      else unit=candidate.sp.priceCents;
+      return "<li><strong>"+esc(item.line.original)+"</strong> matched <strong>"+esc(pasteCandidateLabel(candidate))+"</strong>"
+        +" · quantity "+item.line.qty
+        +(unit!=null?" · line total "+money(unit*item.line.qty):"")
+        +"</li>";
+    }).join("")+"</ul>";
+  }
+  if(ambiguous.length){
+    html+="<h3>Needs a closer look</h3><p class=\"small\">These lines could match more than one item, so we have not added them yet. Choose the right one and we will add it with the quantity from your line.</p><ul>"
+      +ambiguous.map(function(item){
+        return "<li><strong>"+esc(item.line.original)+"</strong> (quantity "+item.line.qty+")"
+          +'<div class="paste-candidates">'+item.candidates.map(function(candidate){
+              var attrs=candidate.type==="product"
+                ?'data-paste-product="'+esc(candidate.p.slug)+'"'
+                :'data-paste-special="'+candidate.index+'"';
+              return '<button type="button" class="btn" '+attrs+' data-paste-qty="'+item.line.qty+'">Add '+esc(pasteCandidateLabel(candidate))+"</button>";
+            }).join("")+"</div></li>";
+      }).join("")+"</ul>";
+  }
+  if(unmatched.length){
+    html+="<h3>Unmatched lines</h3><p class=\"small\">We could not match these against tracked products or loaded catalogue specials, so they have not been added. Check the spelling or add the brand and pack size. You can also add an item yourself with prices you have seen.</p><ul>"
+      +unmatched.map(function(line){ return "<li><strong>"+esc(line.original)+"</strong></li>"; }).join("")
+      +'</ul><div class="paste-actions"><a class="btn" href="#add">Add your own item</a><a class="btn primary" href="#split">See my split</a></div>';
+  }else{
+    html+='<div class="paste-actions"><a class="btn primary" href="#split">See my split</a></div>';
+  }
+  report.innerHTML=html;
+  toast(matched.length+" lines matched and added. "+unmatched.length+" unmatched.");
+}
+document.getElementById("paste-add").addEventListener("click",function(){ processPasteList(false); });
+document.getElementById("paste-replace").addEventListener("click",function(){ processPasteList(true); });
+document.getElementById("paste-example").addEventListener("click",function(){
+  document.getElementById("paste-list").value="2 x Coke 30 pack\nFinish tablets\nHuggies size 4\nCadbury Favourites 470g\nsunscreen\nfresh basil";
+  document.getElementById("paste-report").innerHTML="";
+  document.getElementById("paste-list").focus();
+  toast("Example loaded. Tap Match and add to my list.");
+});
+document.getElementById("paste-clear").addEventListener("click",function(){
+  document.getElementById("paste-list").value="";
+  document.getElementById("paste-report").innerHTML="";
+  document.getElementById("paste-list").focus();
+});
+document.getElementById("paste-report").addEventListener("click",function(e){
+  var button=e.target.closest("[data-paste-product],[data-paste-special]");
+  if(!button||button.disabled) return;
+  var qty=parseInt(button.getAttribute("data-paste-qty"),10)||1;
+  var label="";
+  if(button.hasAttribute("data-paste-product")){
+    var slug=button.getAttribute("data-paste-product");
+    state.list[slug]=(state.list[slug]||0)+qty;
+    label=product(slug).name;
+  }else{
+    var sp=SPECIALS[Number(button.getAttribute("data-paste-special"))];
+    addSpecialToList(sp,qty);
+    label=sp.name;
+  }
+  render();
+  var item=button.closest("li");
+  if(item){
+    item.querySelectorAll("button").forEach(function(b){ b.disabled=true; });
+    var note=document.createElement("p");
+    note.className="small";
+    note.textContent="Added "+qty+" x "+label+" to your list.";
+    item.appendChild(note);
+  }
+  toast(label+" added to your list.");
+});
 
 (function init(){
   var cats=[]; SPECIALS.forEach(function(sp){ if(cats.indexOf(sp.category)===-1) cats.push(sp.category); });
