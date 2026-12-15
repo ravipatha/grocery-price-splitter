@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Grocery Price Splitter — Test Version</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f7f5ef;--surface:#fffdf7;--alt:#efece2;--text:#16130e;--dim:#6d675a;--border:#ddd6c6;--accent:#007a33;--on-accent:#fff;--ticket:#ffd21f;--ticket-text:#16130e;--woolworths:#007a33;--coles:#e01a22;--aldi:#1b3a8f;--amazon:#d96c06;--radius:14px}
+@media(prefers-color-scheme:dark){:root{--bg:#171410;--surface:#221e17;--alt:#2c271e;--text:#f3efe4;--dim:#a89f8d;--border:#3d372b;--accent:#35c168;--on-accent:#0c1a10;--woolworths:#35c168;--coles:#ff5a5f;--aldi:#5b83e6;--amazon:#ff9a3d}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select,input:not([type=checkbox]){min-height:40px}
+button{cursor:pointer}
+h1,h2,h3,.display{font-family:Archivo,system-ui,sans-serif}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+main{max-width:1060px;margin:0 auto;padding:18px 16px 64px}
+.intro{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin:6px 0 14px}
+.intro h1{font-size:clamp(28px,6vw,44px);line-height:1.02;margin:0;font-weight:900;letter-spacing:-.02em;max-width:620px}
+.intro p{color:var(--dim);max-width:560px;margin:8px 0 0}
+.badge{display:inline-block;background:var(--ticket);color:var(--ticket-text);font-family:Archivo,sans-serif;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;transform:rotate(-1.5deg)}
+.notice{border:1.5px dashed var(--border);background:var(--surface);border-radius:var(--radius);padding:12px 14px;font-size:14px}
+.notice strong{font-family:Archivo,sans-serif}
+nav.tabs{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;padding:12px 2px;background:var(--bg);scrollbar-width:none}
+nav.tabs a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);text-decoration:none;font-weight:700;font-size:14px}
+section{margin-top:30px;scroll-margin-top:70px}
+section>h2{font-size:22px;font-weight:800;margin:0 0 4px}
+.sub{color:var(--dim);font-size:14px;margin:0 0 14px;max-width:760px}
+.controls{display:flex;flex-wrap:wrap;gap:18px;align-items:end;justify-content:space-between;margin-top:18px}
+.controls label,.field label{display:block;font-family:Archivo,sans-serif;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;padding:9px 16px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--text);color:var(--bg)}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);font-size:20px;line-height:1}
+.stepper output{min-width:76px;text-align:center;font-family:"IBM Plex Mono",monospace;font-size:18px;font-weight:700}
+.ticket{background:var(--ticket);color:var(--ticket-text);border-radius:4px;padding:22px;margin-top:18px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.ticket .kicker{font-family:Archivo,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.07em;font-size:13px;margin:0}
+.ticket .big{font-family:Archivo,sans-serif;font-size:clamp(44px,10vw,68px);font-weight:900;letter-spacing:-.03em;line-height:1;margin:6px 0}
+.ticketgrid{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}
+.verdict{background:rgba(0,0,0,.09);border-radius:12px;padding:14px}
+.verdict h3{margin:0 0 6px;font-size:16px}
+.verdict p{margin:0;font-size:14px}
+.meter{height:8px;background:rgba(0,0,0,.18);border-radius:99px;overflow:hidden;margin-top:12px}
+.meter i{display:block;height:100%;background:#16130e;border-radius:99px}
+.storebars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.storebar{background:var(--surface);border-radius:var(--radius);padding:14px;border-top:5px solid var(--border)}
+.storebar h3{margin:0;font-size:15px}
+.storebar .amt{font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:700;margin:4px 0}
+.storebar p{margin:0;color:var(--dim);font-size:13px}
+.splitgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.storecard{background:var(--surface);border-radius:var(--radius);overflow:hidden}
+.storecard header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;color:#fff;font-family:Archivo,sans-serif;font-weight:800}
+.storecard header .mono{font-weight:700}
+.storecard ul{list-style:none;margin:0;padding:0}
+.storecard li{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px dashed var(--border)}
+.storecard li:last-child{border-bottom:0}
+.storecard .empty{padding:16px;color:var(--dim);font-size:14px}
+.qty{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;margin-left:8px}
+.qty button{width:36px;height:36px;min-height:36px;border-radius:50%;border:1px solid var(--border);background:var(--bg);font-size:17px;line-height:1}
+.qty b{min-width:22px;text-align:center;font-family:"IBM Plex Mono",monospace}
+.remove{border:0;background:none;color:var(--dim);text-decoration:underline;padding:8px 4px;min-height:36px;font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:9px 16px;font-weight:700;text-decoration:none;color:var(--text)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn:active{transform:translateY(1px)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.card{background:var(--surface);border-radius:var(--radius);padding:16px}
+.pred{list-style:none;margin:0;padding:0}
+.pred li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed var(--border)}
+.pred li:last-child{border-bottom:0}
+.pred .when{text-align:right;flex:0 0 auto}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800;font-family:Archivo,sans-serif}
+.pill.now{background:var(--accent);color:var(--on-accent)}
+.pill.soon{background:var(--ticket);color:var(--ticket-text)}
+.pill.later{background:var(--alt);color:var(--dim)}
+.small{font-size:13px;color:var(--dim)}
+.suggest{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.suggest .card h3{margin:0 0 8px;font-size:16px}
+.suggest ul{margin:0;padding-left:18px}
+.suggest li{margin:7px 0;font-size:14px}
+.compare{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.product{background:var(--surface);border-radius:var(--radius);padding:16px}
+.product h3{margin:0;font-size:16px}
+.product .meta{color:var(--dim);font-size:13px;margin:2px 0 12px}
+.prices{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.price{border:1px solid var(--border);border-radius:10px;padding:8px}
+.price.best{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.price .store{font-size:11px;font-weight:800;font-family:Archivo,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.price input{width:100%;border:0;background:transparent;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:16px;padding:2px 0;min-height:32px}
+.price .src{font-size:11px;color:var(--dim);line-height:1.3}
+.product details{margin-top:10px;font-size:14px}
+.product summary{cursor:pointer;font-weight:700;padding:8px 0;min-height:36px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.filters input[type=search],.filters select,.field input,.field select{border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:9px 12px}
+.filters input[type=search]{flex:1 1 220px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chips button{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:700}
+.chips button[aria-pressed=true]{background:var(--text);color:var(--bg)}
+.specials{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.special{background:var(--surface);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;gap:6px}
+.special h3{margin:0;font-size:15px;line-height:1.3}
+.special .amt{font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:700}
+.special .was{color:var(--dim);text-decoration:line-through;font-size:14px}
+.special .off{background:var(--ticket);color:var(--ticket-text);font-weight:800;font-size:12px;padding:2px 7px;border-radius:6px;font-family:Archivo,sans-serif}
+.special .btn{margin-top:auto;align-self:flex-start}
+form.add{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr)) auto;gap:10px;align-items:end}.field{min-width:0}.field input,.filters input,.filters select{width:100%;min-width:0}
+textarea{width:100%;border:1px solid var(--border);border-radius:10px;background:var(--bg);padding:12px;min-height:96px}
+footer{margin-top:44px;border-top:1px dashed var(--border);padding-top:18px;color:var(--dim);font-size:13px}
+footer a{color:inherit}
+.toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(80px);background:var(--text);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:700;z-index:50;transition:transform .25s;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:820px){.storebars{grid-template-columns:repeat(2,1fr)}.splitgrid,.compare,.suggest{grid-template-columns:1fr}.specials{grid-template-columns:repeat(2,1fr)}form.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ticketgrid{grid-template-columns:1fr}}
+@media(max-width:520px){.specials{grid-template-columns:1fr}.prices{grid-template-columns:repeat(2,1fr)}.pred li{flex-direction:column;gap:4px}.pred .when{text-align:left}main{padding:14px 12px 56px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="intro">
+    <div>
+      <span class="badge">Test version — please try it</span>
+      <h1>Split the shop.<br>Skip full price.</h1>
+      <p>Add your groceries and see whether buying each item where it's cheapest — Woolworths, Coles, ALDI or Amazon AU — actually beats one big shop, and when your preferred store is likely to put things on special next.</p>
+    </div>
+  </div>
+
+  <div class="notice"><strong>How to test:</strong> start with the sample basket below, change quantities, add this week's catalogue specials, or add your own item with prices you've seen. Then tell us: would you split your shop for this saving? Prices are a snapshot checked 1–15 Dec 2026 (catalogue week from Wed 16 Dec), labelled with sources — not live pricing. Your list lives only in this tab and resets when you close it.</div>
+
+  <nav class="tabs" aria-label="Sections">
+    <a href="#verdict">Verdict</a><a href="#split">Your split</a><a href="#predict">Sale predictions</a><a href="#compare">Compare prices</a><a href="#specials">This week's specials</a><a href="#add">Add your own</a><a href="#feedback">Feedback</a>
+  </nav>
+
+  <div class="controls">
+    <div>
+      <label id="pref-label">Preferred store</label>
+      <div class="seg" role="group" aria-labelledby="pref-label">
+        <button type="button" data-pref="woolworths" aria-pressed="true">Woolworths</button>
+        <button type="button" data-pref="coles" aria-pressed="false">Coles</button>
+      </div>
+    </div>
+    <div>
+      <label id="threshold-label">Extra trip is worth it if I save at least</label>
+      <div class="stepper" role="group" aria-labelledby="threshold-label">
+        <button type="button" id="thr-minus" aria-label="Lower threshold by $2">−</button>
+        <output id="thr-out" class="mono">$10.00</output>
+        <button type="button" id="thr-plus" aria-label="Raise threshold by $2">+</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="verdict" aria-label="Split verdict">
+    <div class="ticket" id="ticket"></div>
+    <div class="storebars" id="storebars"></div>
+  </section>
+
+  <section id="split">
+    <h2>Buy it like this</h2>
+    <p class="sub">Your list, grouped by the cheapest store for each item. Adjust quantities or remove items and the verdict updates instantly.</p>
+    <div class="splitgrid" id="splitgrid"></div>
+    <div class="row" style="margin-top:14px">
+      <button type="button" class="btn primary" id="copy-list">Copy my split list</button>
+      <button type="button" class="btn" id="reset">Reset sample basket</button>
+      <button type="button" class="btn" id="clear">Clear list</button>
+    </div>
+  </section>
+
+  <section id="predict">
+    <h2 id="predict-title">When will Woolworths discount these?</h2>
+    <p class="sub">Estimated from each product's observed special cycle (how often it drops, and when it last did). Estimates, not promises — the pattern is strong for cleaning, baby and personal care, weaker for pantry staples.</p>
+    <div class="card"><ul class="pred" id="predlist"></ul></div>
+  </section>
+
+  <section id="suggest">
+    <h2>Smart sort</h2>
+    <p class="sub">What to grab now, what to wait on, and swaps worth considering — worked out from the prices and cycles on this page.</p>
+    <div class="suggest" id="suggestgrid"></div>
+  </section>
+
+  <section id="compare">
+    <h2>Compare prices</h2>
+    <p class="sub">The tracked catalogue. Green outline is the cheapest. Seen a different price in store? Tap a price and type yours — the split recalculates. Blank means not tracked at that store in the sources checked.</p>
+    <div class="compare" id="comparegrid"></div>
+  </section>
+
+  <section id="specials">
+    <h2>This week's catalogue specials</h2>
+    <p class="sub" id="specials-sub"></p>
+    <div class="chips" id="store-chips" role="group" aria-label="Filter specials by store">
+      <button type="button" data-store="all" aria-pressed="true">All stores</button>
+      <button type="button" data-store="coles" aria-pressed="false">Coles half price</button>
+      <button type="button" data-store="aldi" aria-pressed="false">ALDI Special Buys</button>
+    </div>
+    <div class="filters">
+      <input type="search" id="special-search" placeholder="Search specials — try “chocolate”, “coffee”, “sunscreen”…" aria-label="Search specials">
+      <select id="special-cat" aria-label="Filter specials by category"><option value="all">All categories</option></select>
+    </div>
+    <p class="small" id="special-count" aria-live="polite"></p>
+    <div class="specials" id="specialgrid"></div>
+    <div class="row" style="margin-top:16px"><button type="button" class="btn" id="special-more">Show more specials</button></div>
+    <div class="notice" style="margin-top:16px"><strong>Woolworths gap:</strong> Woolworths' 16–22 Dec specials aren't loaded — Woolworths online shopping was down while it investigated a cyber attack, and no extracted catalogue list was available when this was checked on 15 Dec 2026. Woolworths prices above are the earlier dated snapshot, not this week's catalogue.</div>
+  </section>
+
+  <section id="add">
+    <h2>Add your own item</h2>
+    <p class="sub">Testing with your real shop? Add an item and the prices you've seen (leave a store blank if you don't know it).</p>
+    <form class="add card" id="add-form">
+      <div class="field"><label for="add-name">Item</label><input id="add-name" required placeholder="e.g. Greek yoghurt 1kg"></div>
+      <div class="field"><label for="add-woolworths">Woolworths $</label><input id="add-woolworths" inputmode="decimal" placeholder="—"></div>
+      <div class="field"><label for="add-coles">Coles $</label><input id="add-coles" inputmode="decimal" placeholder="—"></div>
+      <div class="field"><label for="add-aldi">ALDI $</label><input id="add-aldi" inputmode="decimal" placeholder="—"></div>
+      <div class="field"><label for="add-amazon">Amazon $</label><input id="add-amazon" inputmode="decimal" placeholder="—"></div>
+      <button type="submit" class="btn primary">Add to list</button>
+    </form>
+  </section>
+
+  <section id="feedback">
+    <h2>Tell us what you think</h2>
+    <p class="sub">This is a test build. Copy your feedback and send it back to whoever shared this link — especially: would you actually split your shop for the saving shown, and what's missing?</p>
+    <div class="card">
+      <div class="field"><label for="feedback-text">Your feedback</label>
+      <textarea id="feedback-text" placeholder="e.g. I'd split for $15+ but not $5. I need fresh food and my local store…"></textarea></div>
+      <div class="row" style="margin-top:12px"><button type="button" class="btn primary" id="copy-feedback">Copy feedback</button></div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Sources &amp; honesty notes.</strong> Catalogue specials: <a href="https://www.ozbargain.com.au/node/988877" target="_blank" rel="noopener">Coles NSW half-price report (OzBargain / StockUpApp)</a>, valid Wed 16 – Thu 24 Dec 2026; <a href="https://www.aldi.com.au/special-buys/2026-12-16" target="_blank" rel="noopener">ALDI official Special Buys list</a>, on sale Wed 16 Dec 2026. Tracked prices come from publicly visible listings (PriceProof, CraigSaves, ShopHop, Grocerize, store websites) checked 1–15 Dec 2026 — each price shows its source. ALDI Mamia shelf prices from <a href="https://www.aldi.com.au/product/mamia-size-4-nappies-10-15kg-50pk-000000000000640046" target="_blank" rel="noopener">aldi.com.au</a>. Retailers block live price feeds, so nothing here is live; always check the shelf price before you buy. Amazon prices may be Subscribe &amp; Save where noted.</p>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var STORES = [
+  {id:"woolworths", name:"Woolworths"},
+  {id:"coles", name:"Coles"},
+  {id:"aldi", name:"ALDI"},
+  {id:"amazon", name:"Amazon AU"}
+];
+var PRODUCTS = [{"slug": "coke-30", "name": "Coca-Cola Classic Cans", "sizeLabel": "30 \u00d7 375mL", "category": "Drinks", "regularCents": 3200, "specialCents": 2900, "cycleWeeks": 4, "lastWoolworths": null, "lastColes": null, "alternativeNote": "Amazon sells a 36-pack instead: $34.18 works out to about 95\u00a2 a can vs $1.07 a can for the 30-pack at both supermarkets. The 24-pack ($27 at Coles) is worse value per can than the 30-pack.", "sourceUrl": "https://shophop.au/product/3785", "prices": {"woolworths": 3200, "coles": 3200, "aldi": null, "amazon": 3418}, "sources": {"woolworths": {"note": "", "source": "ShopHop", "checked": "checked 8 Dec 2026"}, "coles": {"note": "", "source": "Coles listing via search", "checked": "checked 15 Dec 2026"}, "amazon": {"note": "36-pack", "source": "metqo Amazon AU tracker", "checked": "checked mid-Dec 2026"}}}, {"slug": "huggies-size4", "name": "Huggies Ultra Dry Nappies Size 4", "sizeLabel": "72 pack (10\u201315kg)", "category": "Baby", "regularCents": 4000, "specialCents": 2340, "cycleWeeks": 3, "lastWoolworths": null, "lastColes": null, "alternativeNote": "This pack usually drops to $23.40 on special. Amazon at $35.99 beats full price at both supermarkets, but it is still well above the special price \u2014 buy one pack now, stock up when a supermarket halves it.", "sourceUrl": "https://craigsaves.com/shopping/products/huggies-ultra-dry-nappies-boys-size-4-10-15kg-72-pack-572318c7-e3fe-7381-e609-5da8757939c9", "prices": {"woolworths": 4000, "coles": 4000, "aldi": null, "amazon": 3599}, "sources": {"woolworths": {"note": "", "source": "CraigSaves", "checked": "confirmed 1 Dec 2026"}, "coles": {"note": "", "source": "CraigSaves", "checked": "checked Dec 2026"}, "amazon": {"note": "", "source": "CraigSaves (Amazon AU)", "checked": "price as of 15 Dec 2026"}}}, {"slug": "curash-wipes-240", "name": "Curash Fragrance Free Baby Wipes", "sizeLabel": "240 pack (3 \u00d7 80)", "category": "Baby", "regularCents": 1400, "specialCents": 630, "cycleWeeks": 3, "lastWoolworths": 0, "lastColes": 0, "alternativeNote": "The usual deal price is $6.30, so even Woolworths' $8.40 is not the floor. Amazon bulk packs (480\u2013640 wipes) regularly undercut the per-wipe price of this pack.", "sourceUrl": "https://craigsaves.com/shopping/products/new-formula-curash-fragrance-free-baby-wipes-3x80-pack-for-sensitive-skin-suitable-for-newborns-thick-soft-texture-no-soap-alcohol-or-parabens-everyday-cleansing-and-nappy-changes-240-wipes-6d17101d-32fb-619c-3ba1-ba4c7eba7dfb", "prices": {"woolworths": 840, "coles": 980, "aldi": null, "amazon": 1008}, "sources": {"woolworths": {"note": "was $14.00", "source": "PriceProof", "checked": "checked 3 Dec 2026"}, "coles": {"note": "was $14.00", "source": "CraigSaves", "checked": "checked Dec 2026"}, "amazon": {"note": "", "source": "CraigSaves (Amazon AU)", "checked": "price as of 12 Dec 2026"}}}, {"slug": "finish-34", "name": "Finish Ultimate Dishwasher Tablets Lemon", "sizeLabel": "34 pack", "category": "Cleaning", "regularCents": 4000, "specialCents": 2000, "cycleWeeks": 2, "lastWoolworths": 2, "lastColes": 0, "alternativeNote": "Even at half price this is about 59\u00a2 a wash. CHOICE-recommended Coles Ultra tablets were about 14\u00a2 a wash at everyday price (checked 23 Nov 2026) \u2014 the biggest swap saving on this list if brand doesn't matter.", "sourceUrl": "https://priceproof.com.au/grocery/finish-ultimate-dishwashing-tablets-lemon-466409", "prices": {"woolworths": 4000, "coles": 2000, "aldi": null, "amazon": null}, "sources": {"woolworths": {"note": "", "source": "PriceProof", "checked": "checked 8 Dec 2026"}, "coles": {"note": "was $40.00 \u00b7 \u00bd price", "source": "PriceProof", "checked": "checked 13 Dec 2026"}, "amazon": {"note": "", "source": "Not tracked in sources checked", "checked": "Dec 2026"}}}, {"slug": "omo-2l", "name": "OMO Ultimate Laundry Liquid", "sizeLabel": "2L (40 washes)", "category": "Laundry", "regularCents": 3600, "specialCents": 1800, "cycleWeeks": 2, "lastWoolworths": 0, "lastColes": 0, "alternativeNote": "Amazon's 4L bottle was $27.00 ($6.75/L) vs $8.10/L for this 2L Subscribe & Save \u2014 if you have the cupboard space, the 4L is the better Amazon buy.", "sourceUrl": "https://craigsaves.com/shopping/products/omo-ultimate-front-top-loader-laundry-liquid-2-l-fd196b32-d5f4-691e-3e55-35ee1799a9e6", "prices": {"woolworths": 1800, "coles": 1800, "aldi": null, "amazon": 1620}, "sources": {"woolworths": {"note": "\u00bd price", "source": "CraigSaves", "checked": "confirmed 1 Dec 2026"}, "coles": {"note": "was $36.00 \u00b7 \u00bd price", "source": "CraigSaves", "checked": "checked Dec 2026"}, "amazon": {"note": "Subscribe & Save, was $36.00", "source": "CraigSaves (Amazon AU)", "checked": "price as of 15 Dec 2026"}}}, {"slug": "moccona-400", "name": "Moccona Espresso Style Coffee", "sizeLabel": "400g jar", "category": "Pantry", "regularCents": 3750, "specialCents": 2600, "cycleWeeks": 6, "lastWoolworths": null, "lastColes": null, "alternativeNote": "Usually drops to about $26.00 at the supermarkets. Amazon at $33.75 beats full price but not the special \u2014 this is a wait-and-stock-up item, not an Amazon staple.", "sourceUrl": "https://craigsaves.com/shopping/products/moccona-espresso-style-freeze-dried-instant-coffee-400g-806b9e47-cac0-47a9-aa43-63085291165c", "prices": {"woolworths": 3750, "coles": 3750, "aldi": null, "amazon": 3375}, "sources": {"woolworths": {"note": "", "source": "CraigSaves", "checked": "confirmed 1 Dec 2026"}, "coles": {"note": "", "source": "Coles listing via search", "checked": "checked Dec 2026"}, "amazon": {"note": "was $37.50", "source": "CraigSaves (Amazon AU)", "checked": "price as of 15 Dec 2026"}}}, {"slug": "cadbury-180", "name": "Cadbury Dairy Milk Block", "sizeLabel": "180g", "category": "Snacks", "regularCents": 800, "specialCents": 400, "cycleWeeks": 3, "lastWoolworths": 2, "lastColes": 0, "alternativeNote": "Usually drops to $4.00. Coles at $5.50 is a partial discount \u2014 fine for one block, but stock-up money waits for the $4.00 weeks, which alternate between the two chains.", "sourceUrl": "https://craigsaves.com/shopping/products/cadbury-dairy-milk-top-deck-chocolate-block-180g-e0af7484-2aa7-43f6-4796-85eb578806a4", "prices": {"woolworths": 800, "coles": 550, "aldi": null, "amazon": null}, "sources": {"woolworths": {"note": "", "source": "Grocerize", "checked": "checked Dec 2026"}, "coles": {"note": "was $8.00", "source": "CartSavvy", "checked": "prices checked 7 Dec 2026"}, "amazon": {"note": "", "source": "Not tracked in sources checked", "checked": "Dec 2026"}}}, {"slug": "timtam-200", "name": "Arnott's Tim Tam Original", "sizeLabel": "200g", "category": "Snacks", "regularCents": 600, "specialCents": 300, "cycleWeeks": 4, "lastWoolworths": 2, "lastColes": 9, "alternativeNote": "Not sold by Amazon AU in the sources checked. ALDI had the same pack at $4.49 everyday (checked 15 Dec) \u2014 outside this app's three stores, but cheaper than full price at either supermarket. Usually drops to $3.00\u2013$3.60 on special.", "sourceUrl": "https://shophop.au/product/1849", "prices": {"woolworths": 600, "coles": 600, "aldi": null, "amazon": null}, "sources": {"woolworths": {"note": "", "source": "ShopHop", "checked": "last seen 8 Dec 2026"}, "coles": {"note": "", "source": "ShopHop", "checked": "checked 15 Dec 2026"}, "amazon": {"note": "not sold by Amazon AU", "source": "CraigSaves", "checked": "checked Dec 2026"}}}, {"slug": "quilton-20", "name": "Quilton Gold King Size 4-Ply Toilet Paper", "sizeLabel": "20 pack", "category": "Household", "regularCents": 1350, "specialCents": 1169, "cycleWeeks": 6, "lastWoolworths": null, "lastColes": null, "alternativeNote": "Amazon's 48-roll Quilton 3-ply was $22.99 ($20.69 Subscribe & Save) in late Oct \u2014 a lower per-roll price than this 20-pack anywhere, if you can store it.", "sourceUrl": "https://craigsaves.com/shopping/groceries/store/coles/products/quilton-king-size-gold-4-ply-toilet-tissue-20-pack", "prices": {"woolworths": 1350, "coles": 1350, "aldi": null, "amazon": 1215}, "sources": {"woolworths": {"note": "", "source": "CraigSaves", "checked": "confirmed 1 Dec 2026"}, "coles": {"note": "", "source": "CraigSaves", "checked": "confirmed 1 Dec 2026"}, "amazon": {"note": "Subscribe & Save, was $13.50", "source": "CraigSaves (Amazon AU)", "checked": "price as of 8 Dec 2026"}}}, {"slug": "weetbix-12", "name": "Sanitarium Weet-Bix", "sizeLabel": "1.2kg", "category": "Pantry", "regularCents": 700, "specialCents": null, "cycleWeeks": 12, "lastWoolworths": null, "lastColes": null, "alternativeNote": "Everyday price at both chains, held at $7.00 since March 2026 in tracking. The 575g box at $5.00 is 87\u00a2/100g vs 58\u00a2/100g here \u2014 always buy the big box, wherever you already are.", "sourceUrl": "https://www.grocerize.com.au/product/7789471268947/sanitarium-weet-bix-cereal-1-2kg?from=breakfast", "prices": {"woolworths": 700, "coles": 700, "aldi": null, "amazon": null}, "sources": {"woolworths": {"note": "", "source": "Grocerize", "checked": "checked Dec 2026"}, "coles": {"note": "", "source": "Grocerize", "checked": "checked Dec 2026"}, "amazon": {"note": "", "source": "Not tracked in sources checked", "checked": "Dec 2026"}}}, {"slug": "milo-1kg", "name": "Nestl\u00e9 Milo", "sizeLabel": "1kg tin", "category": "Pantry", "regularCents": 1750, "specialCents": 1350, "cycleWeeks": 8, "lastWoolworths": null, "lastColes": null, "alternativeNote": "$14.00 is the current everyday price at both chains (was $17.50, tracked low $13.50). Splitting for Milo saves nothing \u2014 buy it wherever the rest of the shop lands.", "sourceUrl": "https://priceproof.com.au/grocery/milo-malt-drinking-chocolate-powder-hot-or-cold-7891", "prices": {"woolworths": 1400, "coles": 1400, "aldi": null, "amazon": null}, "sources": {"woolworths": {"note": "", "source": "PriceProof", "checked": "checked 8 Dec 2026"}, "coles": {"note": "", "source": "PriceProof", "checked": "checked 13 Dec 2026"}, "amazon": {"note": "", "source": "Not tracked in sources checked", "checked": "Dec 2026"}}}, {"slug": "pantene-650", "name": "Pantene Miracles Collagen Shampoo", "sizeLabel": "650mL", "category": "Personal care", "regularCents": 2100, "specialCents": 1050, "cycleWeeks": 3, "lastWoolworths": null, "lastColes": 0, "alternativeNote": "A textbook alternating half-price item: Coles halved it in the weeks of 14 Oct and 4 Nov as well. Never pay $21 \u2014 one chain or the other is at $10.50 roughly every three weeks.", "sourceUrl": "https://priceproof.com.au/grocery/pantene-collagen-silicone-free-shampoo-287644", "prices": {"woolworths": 2100, "coles": 1050, "aldi": null, "amazon": null}, "sources": {"woolworths": {"note": "", "source": "PriceProof", "checked": "checked 8 Dec 2026"}, "coles": {"note": "was $21.00 \u00b7 \u00bd price", "source": "PriceProof", "checked": "checked 9 Dec 2026"}, "amazon": {"note": "", "source": "Not tracked in sources checked", "checked": "Dec 2026"}}}, {"slug": "colgate-200", "name": "Colgate Total Toothpaste", "sizeLabel": "200g", "category": "Personal care", "regularCents": 1100, "specialCents": 550, "cycleWeeks": 2, "lastWoolworths": 0, "lastColes": 1, "alternativeNote": "The clearest alternator on the list: Coles had it half price the week before Woolworths did (catalogue 9\u201315 Dec). If your preferred store is full price, it is usually their turn next week.", "sourceUrl": "https://www.ozbargain.com.au/node/987799", "prices": {"woolworths": 550, "coles": 1100, "aldi": null, "amazon": null}, "sources": {"woolworths": {"note": "was $11.00 \u00b7 \u00bd price", "source": "OzBargain catalogue report (NSW)", "checked": "catalogue 9\u201315 Dec 2026"}, "coles": {"note": "", "source": "PriceProof", "checked": "checked 28 Nov 2026"}, "amazon": {"note": "", "source": "Not tracked in sources checked", "checked": "Dec 2026"}}}, {"slug": "pineocleen-500", "name": "Pine O Cleen Bathroom Foamer Spray", "sizeLabel": "500mL", "category": "Cleaning", "regularCents": 700, "specialCents": 350, "cycleWeeks": 3, "lastWoolworths": null, "lastColes": 2, "alternativeNote": "Amazon Subscribe & Save at $6.30 only just beats the $7.00 shelf price, and the usual deal price is $3.15. Cleaning sprays are exactly the category where waiting for half price beats Amazon's everyday discount.", "sourceUrl": "https://priceproof.com.au/grocery/pine-o-cleen-powerful-bathroom-foamer-292748", "prices": {"woolworths": 700, "coles": 700, "aldi": null, "amazon": 630}, "sources": {"woolworths": {"note": "", "source": "PriceProof", "checked": "checked 8 Dec 2026"}, "coles": {"note": "", "source": "PriceProof", "checked": "checked 13 Dec 2026"}, "amazon": {"note": "Subscribe & Save, was $7.00", "source": "CraigSaves (Amazon AU)", "checked": "price as of 12 Dec 2026"}}}, {"slug": "doritos-170", "name": "Doritos Nacho Cheese Corn Chips", "sizeLabel": "170g", "category": "Snacks", "regularCents": 500, "specialCents": 250, "cycleWeeks": 2, "lastWoolworths": 0, "lastColes": 0, "alternativeNote": "Coles runs 2 for $6.00 while Woolworths sits at $3.50 \u2014 and both drop to $2.50 on rotation (Coles was half price 16 Nov). Buy chips at whichever chain is discounting that week.", "sourceUrl": "https://shophop.au/product/13259", "prices": {"woolworths": 350, "coles": 250, "aldi": null, "amazon": null}, "sources": {"woolworths": {"note": "", "source": "ShopHop", "checked": "checked 7 Dec 2026"}, "coles": {"note": "was $5.00 \u00b7 \u00bd price", "source": "Coles NSW catalogue 16\u201324 Dec 2026", "checked": "checked 15 Dec 2026"}, "amazon": {"note": "", "source": "Not tracked in sources checked", "checked": "Dec 2026"}}}, {"slug": "morningfresh-900", "name": "Morning Fresh Dishwashing Liquid Original", "sizeLabel": "900mL", "category": "Cleaning", "regularCents": 1000, "specialCents": 450, "cycleWeeks": 2, "lastWoolworths": 2, "lastColes": 0, "alternativeNote": "On special 11 of the last 12 weeks across the two chains, usually $4.27\u2013$5.00. Amazon's $9.00 Subscribe & Save is the trap price here \u2014 it looks like a discount and isn't one.", "sourceUrl": "https://craigsaves.com/shopping/products/morning-fresh-dishwashing-liquid-original-900ml-5face228-79f3-67cb-8ca5-a9f87d96ce0f", "prices": {"woolworths": 1000, "coles": 500, "aldi": null, "amazon": 900}, "sources": {"woolworths": {"note": "", "source": "CraigSaves", "checked": "confirmed 1 Dec 2026"}, "coles": {"note": "was $10.00 \u00b7 \u00bd price", "source": "Coles NSW catalogue 16\u201324 Dec 2026", "checked": "checked 15 Dec 2026"}, "amazon": {"note": "Subscribe & Save, was $10.00", "source": "CraigSaves (Amazon AU)", "checked": "price as of 15 Dec 2026"}}}, {"slug": "bega-470", "name": "Bega Peanut Butter Smooth", "sizeLabel": "470g", "category": "Pantry", "regularCents": 690, "specialCents": null, "cycleWeeks": 6, "lastWoolworths": null, "lastColes": null, "alternativeNote": "Store-brand smooth peanut butter 500g is $3.00 at both Coles and Woolworths \u2014 less than half the Bega price for a bigger jar. The single easiest swap in the pantry.", "sourceUrl": "https://dollarprotein.com.au/brand/bega", "prices": {"woolworths": 690, "coles": 690, "aldi": null, "amazon": null}, "sources": {"woolworths": {"note": "", "source": "DollarProtein", "checked": "as of 15 Dec 2026"}, "coles": {"note": "", "source": "DollarProtein", "checked": "as of 15 Dec 2026"}, "amazon": {"note": "", "source": "Not tracked in sources checked", "checked": "Dec 2026"}}}, {"slug": "vegemite-380", "name": "Vegemite Spread", "sizeLabel": "380g", "category": "Pantry", "regularCents": 770, "specialCents": 600, "cycleWeeks": 8, "lastWoolworths": null, "lastColes": 0, "alternativeNote": "Only on special twice in the last 12 months of tracking, so $6.00 at Coles is worth grabbing if the jar is getting low \u2014 don't hold out for half price, it rarely comes.", "sourceUrl": "https://shophop.au/product/12034", "prices": {"woolworths": 770, "coles": 600, "aldi": null, "amazon": null}, "sources": {"woolworths": {"note": "", "source": "Grocerize", "checked": "checked Dec 2026"}, "coles": {"note": "was $7.70", "source": "ShopHop", "checked": "checked 12 Dec 2026"}, "amazon": {"note": "", "source": "Not tracked in sources checked", "checked": "Dec 2026"}}}, {"slug": "mamia-size4-50", "name": "Mamia Nappies Size 4 (ALDI)", "sizeLabel": "50 pack (10\u201315kg)", "category": "Baby", "regularCents": 1149, "specialCents": null, "cycleWeeks": 8, "lastWoolworths": null, "lastColes": null, "alternativeNote": "ALDI shelf price: $11.49 for 50 (about 23\u00a2 a nappy) vs Huggies Size 4 at $40 for 72 (about 56\u00a2, or about 33\u00a2 at the usual $23.40 special). Different brand \u2014 a swap decision, not the same product cheaper.", "sourceUrl": "https://www.aldi.com.au/product/mamia-size-4-nappies-10-15kg-50pk-000000000000640046", "prices": {"woolworths": null, "coles": null, "aldi": 1149, "amazon": null}, "sources": {"aldi": {"note": "about 23\u00a2 per nappy", "source": "ALDI website (aldi.com.au)", "checked": "checked 15 Dec 2026"}}}, {"slug": "mamia-wipes-480", "name": "Mamia Baby Wipes Fragrance Free (ALDI)", "sizeLabel": "480 pack", "category": "Baby", "regularCents": 1049, "specialCents": null, "cycleWeeks": 8, "lastWoolworths": null, "lastColes": null, "alternativeNote": "ALDI shelf price: $10.49 for 480 wipes (about 2.2\u00a2 a wipe) vs Curash 240 pack at $8.40\u2013$9.80 on special (about 3.5\u20134.1\u00a2 a wipe). The 80 pack is $1.89 at ALDI.", "sourceUrl": "https://www.aldi.com.au/products/baby/baby-nappies-wipes/k/1111111234", "prices": {"woolworths": null, "coles": null, "aldi": 1049, "amazon": null}, "sources": {"aldi": {"note": "about 2.2\u00a2 per wipe", "source": "ALDI website (aldi.com.au)", "checked": "checked 15 Dec 2026"}}}];
+var SPECIALS = [{"store": "coles", "category": "Cleaning", "name": "Bref In The Bowl or Liquid Toilet Cleaner", "priceCents": 350, "wasCents": 700, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Cleaning", "name": "Cold Power Laundry Liquid 2L or Capsules 29 pack", "priceCents": 1300, "wasCents": 2600, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Cleaning", "name": "Fairy Platinum Dishwashing Tablets 52 pack", "priceCents": 2300, "wasCents": 4600, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Cleaning", "name": "Morning Fresh Dishwashing Liquid 900mL", "priceCents": 500, "wasCents": 1000, "productSlug": "morningfresh-900", "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Cleaning", "name": "Multix Non-Stick Baking Paper 50m", "priceCents": 600, "wasCents": 1200, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Cleaning", "name": "Viva Paper Towel 2 pack", "priceCents": 225, "wasCents": 450, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Dairy & fridge", "name": "Tasmanian Heritage Double Cream Brie or Camembert 200g", "priceCents": 600, "wasCents": 1250, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Deli", "name": "Coles Thawed Prawn Plate 200g", "priceCents": 500, "wasCents": 1000, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Drinks", "name": "Coca-Cola, Fanta or Sprite Soft Drink 1.25L", "priceCents": 225, "wasCents": 450, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Drinks", "name": "Coca-Cola, Fanta or Sprite Soft Drink 12 \u00d7 300mL", "priceCents": 1200, "wasCents": 2400, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Drinks", "name": "Cocobella Coconut Water 1L", "priceCents": 275, "wasCents": 550, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Drinks", "name": "Cottee's Cordial 1L", "priceCents": 295, "wasCents": 590, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Drinks", "name": "Kirks Soft Drink 10 \u00d7 375mL", "priceCents": 800, "wasCents": 1600, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Drinks", "name": "Moccona Caf\u00e9 Classics Coffee Sachets 10 pack", "priceCents": 395, "wasCents": 790, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Drinks", "name": "Monster Energy Drink 4 \u00d7 500mL", "priceCents": 875, "wasCents": 1750, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Drinks", "name": "Pepsi Soft Drink or Lipton Sparkling Ice Tea 1.25L", "priceCents": 200, "wasCents": 400, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Drinks", "name": "Pepsi, Solo, Schweppes or Sunkist Soft Drink 10 \u00d7 375mL", "priceCents": 1000, "wasCents": 2000, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Drinks", "name": "Powerade Sports Drink or Active Water 600mL", "priceCents": 230, "wasCents": 460, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Drinks", "name": "Schweppes Soft Drink, Mixers or Mineral Water 4 \u00d7 300mL", "priceCents": 400, "wasCents": 800, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Electronics", "name": "Boost $39 SIM Pack", "priceCents": 1200, "wasCents": 3900, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Electronics", "name": "Telstra $44 SIM Kit", "priceCents": 1400, "wasCents": 4400, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Electronics", "name": "Optus $40 Prepaid SIM Starter Kit", "priceCents": 1300, "wasCents": 4000, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Electronics", "name": "Coles Mobile $30 Prepaid SIM", "priceCents": 1000, "wasCents": 3000, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Electronics", "name": "amaysim $35 Starter Kit", "priceCents": 1200, "wasCents": 3500, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Electronics", "name": "Duracell Coppertop Batteries AA 16 pack or AAA 14 pack", "priceCents": 1400, "wasCents": 2800, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Frozen", "name": "Hershey's or Reese's Ice Cream Tub 1L", "priceCents": 550, "wasCents": 1100, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Frozen", "name": "Hong Kong Dim Sim Kitchen Dumplings or BBQ Pork Buns 300g", "priceCents": 425, "wasCents": 850, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Frozen", "name": "KB's Crispy Fish Tenders Karaage Style 1kg", "priceCents": 1375, "wasCents": 2750, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Frozen", "name": "KB's Tender Squid Chips Lightly Crumbed 1kg", "priceCents": 1575, "wasCents": 3150, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Health & beauty", "name": "Banana Boat Kids Sunscreen Pump SPF50+ 400g", "priceCents": 1500, "wasCents": 3000, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Health & beauty", "name": "Blackmores Bio C 1000mg Tablets 150 pack", "priceCents": 2500, "wasCents": 5000, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Health & beauty", "name": "Blackmores CoQ10 150mg Capsules 30 pack", "priceCents": 1500, "wasCents": 3000, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Health & beauty", "name": "Blackmores Nails, Hair & Skin Tablets 60 pack", "priceCents": 1000, "wasCents": 2000, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Health & beauty", "name": "Blackmores Odourless Fish Oil Capsules 200 pack", "priceCents": 2000, "wasCents": 4000, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Health & beauty", "name": "Blackmores Omega Mini Capsules 200 pack", "priceCents": 2250, "wasCents": 4500, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Health & beauty", "name": "Blackmores Omega Triple Strength Fish Oil 150 pack", "priceCents": 4250, "wasCents": 8500, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Health & beauty", "name": "Blackmores Pregnancy & Breast-Feeding Gold 120 pack", "priceCents": 2500, "wasCents": 5000, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Health & beauty", "name": "Blackmores Probiotics+ Daily Health Capsules 30 pack", "priceCents": 1750, "wasCents": 3500, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Health & beauty", "name": "Blackmores Super Magnesium+ Tablets 180 pack", "priceCents": 2250, "wasCents": 4500, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Health & beauty", "name": "Bondi Sands Self Tanning Foam 1 Hour Express 200mL", "priceCents": 1350, "wasCents": 2700, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Health & beauty", "name": "Cancer Council Everyday Sunscreen SPF50 250mL", "priceCents": 1100, "wasCents": 2200, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Health & beauty", "name": "Cancer Council Kids Sunscreen Pump SPF50+ 500mL", "priceCents": 1700, "wasCents": 3400, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Health & beauty", "name": "Neutrogena Hydro Boost Water Gel 50g", "priceCents": 1900, "wasCents": 3800, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Health & beauty", "name": "Nivea Sun Protect & Moisture Sunscreen SPF50+ 100mL", "priceCents": 750, "wasCents": 1500, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Health & beauty", "name": "Rexona 48hr Aerosol Deodorant 250mL", "priceCents": 425, "wasCents": 850, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Health & beauty", "name": "Wotnot Naturals Zinc Sunscreen SPF50 125g", "priceCents": 1650, "wasCents": 3300, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Home", "name": "Mortein PowerGard DIY Professional Surface Spray 2L", "priceCents": 2000, "wasCents": 4000, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Pantry", "name": "Cobram Estate Ultra-Premium Olive Oil 500mL", "priceCents": 1500, "wasCents": 3000, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Pantry", "name": "Heinz Seriously Good Aioli or Mayonnaise 295mL", "priceCents": 290, "wasCents": 580, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Pantry", "name": "La Espa\u00f1ola Olive Oil 1L", "priceCents": 1300, "wasCents": 2600, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Pantry", "name": "SunRice Premium Jasmine Rice 5kg", "priceCents": 1750, "wasCents": 3500, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Personal care", "name": "Bosisto's Hand Wash Refill 1L", "priceCents": 850, "wasCents": 1700, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Personal care", "name": "Colgate 360 Degree Toothbrush 1 pack", "priceCents": 275, "wasCents": 550, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Personal care", "name": "Colgate Optic White Pro Series Toothpaste 80g", "priceCents": 1100, "wasCents": 2200, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Personal care", "name": "Colgate Total Active Prevention Toothpaste 115g", "priceCents": 350, "wasCents": 700, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Personal care", "name": "Gillette Venus Smooth Sensitive Pro Razor Kit", "priceCents": 1100, "wasCents": 2200, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Personal care", "name": "Listerine Freshburst Mouthwash 500mL", "priceCents": 400, "wasCents": 800, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Personal care", "name": "Ogx Argan Oil Shampoo or Conditioner 385mL", "priceCents": 1150, "wasCents": 2300, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Personal care", "name": "Schick Speed 5 Razor Kit", "priceCents": 750, "wasCents": 1500, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Meat & seafood", "name": "I&J Raw Peeled Prawns Tail Off 500g", "priceCents": 1200, "wasCents": 2400, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Snacks", "name": "Cadbury Favourites 470g", "priceCents": 1000, "wasCents": 2400, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Snacks", "name": "Arnott's Shapes Crackers 160\u2013190g", "priceCents": 200, "wasCents": 400, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Snacks", "name": "Cadbury Chocolate Coated Fruit or Nut Jar 250\u2013285g", "priceCents": 650, "wasCents": 1300, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Snacks", "name": "Cadbury Favourites 686\u2013700g", "priceCents": 1500, "wasCents": 3000, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Snacks", "name": "Cadbury Flake Chocolate Bar 30g", "priceCents": 150, "wasCents": 300, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Snacks", "name": "Cadbury Roses 380g", "priceCents": 1000, "wasCents": 2000, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Snacks", "name": "Cadbury, Toblerone or Europe Chocolate Bar 30\u201350g", "priceCents": 150, "wasCents": 300, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Snacks", "name": "Doritos Corn Chips 150\u2013170g", "priceCents": 250, "wasCents": 500, "productSlug": "doritos-170", "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Snacks", "name": "Ferrero Collection Gift Box 269g", "priceCents": 1750, "wasCents": 3500, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Snacks", "name": "Ferrero Rocher Diamond Gift Box 300g", "priceCents": 1750, "wasCents": 3500, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Snacks", "name": "Lindt Lindor Christmas Gift Box 148g", "priceCents": 1100, "wasCents": 2200, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Snacks", "name": "Lindt Lindor Cornet 268\u2013272g", "priceCents": 1500, "wasCents": 3000, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Snacks", "name": "Lindt Lindor Cornet Bliss Mix 333g", "priceCents": 1800, "wasCents": 3600, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Snacks", "name": "Lindt Lindor Gift Box 232\u2013235g", "priceCents": 1500, "wasCents": 3000, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Snacks", "name": "Maltesers or Celebrations Gift Box 290\u2013360g", "priceCents": 775, "wasCents": 1550, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Snacks", "name": "Nestl\u00e9 Quality Street Tub 500g", "priceCents": 1500, "wasCents": 3000, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Snacks", "name": "Olina's Artisan Crackers 90\u2013100g", "priceCents": 250, "wasCents": 500, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Snacks", "name": "Oreo Double Stuff Gingerbread Cookies 136g", "priceCents": 160, "wasCents": 320, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Snacks", "name": "Ritz Crackers 217\u2013227g", "priceCents": 175, "wasCents": 350, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Snacks", "name": "Smith's Crinkle Cut Potato Chips 150\u2013170g", "priceCents": 250, "wasCents": 500, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Snacks", "name": "Toblerone 340g", "priceCents": 1000, "wasCents": 2000, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Snacks", "name": "Toblerone Pralines 176\u2013180g", "priceCents": 1000, "wasCents": 2000, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "coles", "category": "Snacks", "name": "Twisties, Burger Rings or Cheetos 110\u2013155g", "priceCents": 190, "wasCents": 380, "productSlug": null, "sourceLabel": "Coles NSW catalogue 16\u201324 Dec 2026 (OzBargain half-price report)"}, {"store": "aldi", "category": "Liquor", "name": "O'Donnells Chocolate Cherry Country Cream Liqueur 700mL", "priceCents": 1499, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Liquor", "name": "VOK Pina Colada 2L", "priceCents": 2499, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Liquor", "name": "Mumm Cordon Rouge NV Twin Flute Pack 750mL", "priceCents": 5999, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Liquor", "name": "Absolut Vodka Limited Edition 700mL", "priceCents": 4999, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Pantry", "name": "Zanae Dolmades 280g", "priceCents": 399, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Liquor", "name": "Jacob's Creek Reserve Chardonnay Pinot Noir Sparkling 750mL", "priceCents": 1199, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Liquor", "name": "Blackstone Paddock Margaret River Chardonnay 2025 750mL", "priceCents": 1699, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Snacks", "name": "Arnott's Cheeseboard 250g", "priceCents": 599, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Snacks", "name": "Forresters Roasted & Salted Cashews 1kg", "priceCents": 1699, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Snacks", "name": "Macy and Tailor Pressed Pretzel Salted 180g", "priceCents": 349, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Snacks", "name": "Arnott's Cheds Crackers 250g", "priceCents": 315, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Pantry", "name": "Lyttos Olive Medley Gift Jar 1.6kg", "priceCents": 1299, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Meat & seafood", "name": "Ready, Set\u2026Cook! Pork Belly Rashers Honey Soy (approx. 415g pack, $26.99/kg)", "priceCents": 1120, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Drinks", "name": "San Pellegrino Chinotto 4 pack 200mL", "priceCents": 949, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Liquor", "name": "Kirin Ichiban Japanese Beer 6 pack 330mL", "priceCents": 1799, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Snacks", "name": "Sprinters Pretzel Mix 600g", "priceCents": 699, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Snacks", "name": "JC's Quality Foods Original Backyard BBQ Mix 400g", "priceCents": 599, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Snacks", "name": "Damora Rosemary Wheat Crackers 185g", "priceCents": 199, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Snacks", "name": "Forresters Pistachios Roasted & Salted 1kg", "priceCents": 2299, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Liquor", "name": "Modus Operandi Japanese Black Lager 4 pack 500mL", "priceCents": 1899, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Meat & seafood", "name": "Specially Selected Beef Garlic Parsley Sausages 1kg", "priceCents": 1399, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Household", "name": "Adventuridge Multi-Purpose Table", "priceCents": 3999, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Pantry", "name": "Borrelli Mare Baby Octopus 280g", "priceCents": 1399, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Household", "name": "Stirling Portable Air Conditioner 2.05kW", "priceCents": 22900, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Pantry", "name": "Sandhurst Cheese Filled Bell Peppers 280g", "priceCents": 599, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Pantry", "name": "Zanae Giant Beans in Tomato Sauce 280g", "priceCents": 369, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Drinks", "name": "San Pellegrino Aranciata 4 pack 330mL", "priceCents": 799, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Drinks", "name": "Jarritos Guava Soda 4 pack 370mL", "priceCents": 999, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Pantry", "name": "Sandhurst Sicilian Whole Green Olives 280g", "priceCents": 339, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Household", "name": "Intex Headboard Air Mattress", "priceCents": 9999, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Pantry", "name": "Sandhurst Baby Capers 350g", "priceCents": 399, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Liquor", "name": "SOFI The Pompelmo Pink Grapefruit Spritz 750mL", "priceCents": 999, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Household", "name": "Kirkton House Bamboo Pillow", "priceCents": 2499, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Snacks", "name": "M&M's Mix Ups 355g", "priceCents": 799, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Household", "name": "Gardenline Stacking Chairs", "priceCents": 3999, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Drinks", "name": "Jarritos Mexican Cola 4 pack 370mL", "priceCents": 999, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Household", "name": "Kirkton House Plug In Diffuser with Refills 4 pack", "priceCents": 999, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Pantry", "name": "Sandhurst Anchovy Stuffed Olives 340g", "priceCents": 349, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Snacks", "name": "Tucker's Natural Crackers Original 150g", "priceCents": 349, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Cleaning", "name": "V.I.Poo Toilet Spray 55mL", "priceCents": 569, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Meat & seafood", "name": "Ready, Set\u2026Cook! Creamy Garlic Mini Kyivs 400g", "priceCents": 699, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Liquor", "name": "Wild Cluster Shiraz 2022 750mL", "priceCents": 1199, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Liquor", "name": "James Squire 150 Lashes Premium Pale Ale 6 pack 330mL", "priceCents": 1699, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Liquor", "name": "Billson's Double Vodka & Wildberry 4 pack 250mL", "priceCents": 1699, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Liquor", "name": "Hendrick's Gin Cracker 350mL", "priceCents": 3499, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Liquor", "name": "4 Pines Pacific Ale 12 pack 330mL", "priceCents": 2999, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Meat & seafood", "name": "Ready, Set\u2026Cook! Beer Flavoured Chicken Wing Nibbles 600g", "priceCents": 549, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Pantry", "name": "Minerva Sardines in Olive Oil with Lemon 120g", "priceCents": 499, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Pantry", "name": "Minerva Sardines in Spiced Olive Oil with Pickles 120g", "priceCents": 499, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Pantry", "name": "Minerva Sardines in Olive Oil with Oregano 120g", "priceCents": 499, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Snacks", "name": "Allen's Bulk Bag Snakes 1kg", "priceCents": 1399, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Snacks", "name": "Allen's Bulk Bag Party Mix 1kg", "priceCents": 1399, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Pantry", "name": "Baxters Classic Tomato Chutney 225g", "priceCents": 399, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Pantry", "name": "Baxters Fig, Date and Balsamic Relish 235g", "priceCents": 399, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Pantry", "name": "B\u00f6klunder Finely Minced Pork Liverwurst 250g", "priceCents": 549, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Pantry", "name": "B\u00f6klunder Coarse Minced Pork Liverwurst 250g", "priceCents": 549, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Pantry", "name": "Rosella White Cocktail Onions 150g", "priceCents": 199, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Pantry", "name": "Rosella Red Cocktail Onions 150g", "priceCents": 199, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Pantry", "name": "Rosella Green Cocktail Onions 150g", "priceCents": 199, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Snacks", "name": "The Happy Nut Premium Honey Roasted Macadamias 200g", "priceCents": 599, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Snacks", "name": "The Happy Nut Premium Roasted Nut & Fruit 200g", "priceCents": 599, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Pantry", "name": "Deli Originals Honey Cornichons 680g", "priceCents": 399, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Pantry", "name": "Deli Originals Chilli Cornichons 680g", "priceCents": 399, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Snacks", "name": "Hugos 400g", "priceCents": 999, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Snacks", "name": "Hugos Chocolate Pretzels Cr\u00e8me Br\u00fbl\u00e9e 350g", "priceCents": 999, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Household", "name": "Easy Home Vacuum Storage Bags", "priceCents": 799, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Household", "name": "Easy Home Decorative Basket", "priceCents": 899, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Household", "name": "Kirkton House Bamboo Sheet Set Queen Bed", "priceCents": 5999, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Household", "name": "Kirkton House Bamboo Sheet Set King Bed", "priceCents": 6999, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Household", "name": "Kirkton House Bamboo Sheet Set Double Bed", "priceCents": 4999, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Household", "name": "Kirkton House Australian Cotton Bath Sheet 2 pack", "priceCents": 2999, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Household", "name": "Kirkton House Printed Trestle Tablecloth", "priceCents": 1499, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Household", "name": "Kirkton House Australian Cotton Bath Mat", "priceCents": 1299, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Household", "name": "Kirkton House Luxe Roll Up Bed", "priceCents": 5999, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Household", "name": "Easy Home Zip Storage Bags", "priceCents": 899, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Household", "name": "Kirkton House Australian Cotton Hand Towel 2 pack", "priceCents": 799, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Snacks", "name": "Fini Sour Magic Carpets 800g", "priceCents": 899, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}, {"store": "aldi", "category": "Snacks", "name": "Fini Fizzy Worms 800g", "priceCents": 899, "wasCents": null, "productSlug": null, "sourceLabel": "ALDI Special Buys on sale Wed 16 Dec 2026 (aldi.com.au)"}];
+var STARTER = [{"slug": "coke-30", "qty": 1}, {"slug": "huggies-size4", "qty": 2}, {"slug": "curash-wipes-240", "qty": 1}, {"slug": "finish-34", "qty": 1}, {"slug": "omo-2l", "qty": 1}, {"slug": "moccona-400", "qty": 1}, {"slug": "cadbury-180", "qty": 2}, {"slug": "timtam-200", "qty": 1}, {"slug": "quilton-20", "qty": 1}, {"slug": "pantene-650", "qty": 1}, {"slug": "colgate-200", "qty": 1}, {"slug": "doritos-170", "qty": 2}, {"slug": "morningfresh-900", "qty": 1}, {"slug": "weetbix-12", "qty": 1}, {"slug": "milo-1kg", "qty": 1}];
+
+var state = {
+  preferred: "woolworths",
+  thresholdCents: 1000,
+  list: {},            // slug -> qty
+  specialStore: "all",
+  specialCat: "all",
+  specialQuery: "",
+  specialShown: 24
+};
+function resetList(){ state.list = {}; STARTER.forEach(function(s){ state.list[s.slug]=s.qty; }); }
+resetList();
+
+function money(c){ if(c==null||isNaN(c)) return "—"; return "$"+(c/100).toFixed(2); }
+function storeName(id){ for(var i=0;i<STORES.length;i++) if(STORES[i].id===id) return STORES[i].name; return id; }
+function product(slug){ for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].slug===slug) return PRODUCTS[i]; return null; }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];}); }
+function bestFor(p){
+  var best=null;
+  STORES.forEach(function(s){ var v=p.prices[s.id]; if(v!=null && (best===null||v<best.cents)) best={store:s.id,cents:v}; });
+  return best;
+}
+function lines(){
+  return Object.keys(state.list).map(function(slug){
+    var p=product(slug); if(!p) return null;
+    return {p:p, qty:state.list[slug], best:bestFor(p)};
+  }).filter(Boolean);
+}
+function compute(){
+  var ls=lines(), split=0, regular=0, byStore={};
+  STORES.forEach(function(s){ byStore[s.id]={total:0,items:[],missing:0,singleTotal:0}; });
+  ls.forEach(function(l){
+    if(l.best){ split+=l.best.cents*l.qty; byStore[l.best.store].total+=l.best.cents*l.qty; byStore[l.best.store].items.push(l); }
+    if(l.p.regularCents) regular+=l.p.regularCents*l.qty;
+    STORES.forEach(function(s){
+      var v=l.p.prices[s.id];
+      if(v==null) byStore[s.id].missing++;
+      else byStore[s.id].singleTotal+=v*l.qty;
+    });
+  });
+  var complete=STORES.filter(function(s){return byStore[s.id].missing===0 && ls.length>0;});
+  var bestSingle=null;
+  complete.forEach(function(s){ if(!bestSingle||byStore[s.id].singleTotal<bestSingle.cents) bestSingle={store:s.id,cents:byStore[s.id].singleTotal}; });
+  var prefTotal = ls.length && byStore[state.preferred].missing===0 ? byStore[state.preferred].singleTotal : null;
+  return {lines:ls,split:split,regular:regular,byStore:byStore,bestSingle:bestSingle,prefTotal:prefTotal};
+}
+
+function renderVerdict(c){
+  var t=document.getElementById("ticket");
+  if(!c.lines.length){
+    t.innerHTML='<p class="kicker">Your list is empty</p><p class="big">$0.00</p><p>Add items from the catalogue or this week\'s specials below and the split verdict will appear here.</p>';
+  } else {
+    var saving=c.bestSingle?c.bestSingle.cents-c.split:0;
+    var worth=saving>=state.thresholdCents;
+    var pct=state.thresholdCents>0?Math.min(100,Math.round(saving/state.thresholdCents*100)):100;
+    var storesUsed=STORES.filter(function(s){return c.byStore[s.id].items.length>0;}).length;
+    var html='<div class="ticketgrid"><div>'
+      +'<p class="kicker">Split across '+storesUsed+(storesUsed===1?" store":" stores")+' and pay</p>'
+      +'<p class="big">'+money(c.split)+'</p>';
+    if(c.bestSingle){
+      html+='<p>That\'s <strong class="mono">'+money(saving)+'</strong> less than the cheapest single shop ('+esc(storeName(c.bestSingle.store))+' at <span class="mono">'+money(c.bestSingle.cents)+'</span>)';
+      if(c.prefTotal!=null && state.preferred!==c.bestSingle.store) html+=' and <strong class="mono">'+money(c.prefTotal-c.split)+'</strong> less than doing it all at '+esc(storeName(state.preferred));
+      html+='.</p>';
+    } else {
+      html+='<p>No single store carries everything on your list at tracked prices, so there\'s no honest one-shop comparison — the split is the only way to get it all at these prices.</p>';
+    }
+    if(c.regular>c.split) html+='<p style="margin-top:6px">Versus paying regular price for everything (<span class="mono">'+money(c.regular)+'</span>), you\'re ahead by <strong class="mono">'+money(c.regular-c.split)+'</strong>.</p>';
+    html+='</div><div class="verdict"><h3>'+(worth?"Worth the extra trip ✓":"Not worth splitting ✕")+'</h3>'
+      +'<p>'+(worth
+        ? "The "+money(saving)+" saving clears your "+money(state.thresholdCents)+" threshold. Split it."
+        : "Saving "+money(saving)+" doesn't clear your "+money(state.thresholdCents)+" threshold. Do one shop"+(c.bestSingle?" at "+esc(storeName(c.bestSingle.store)):"")+" and save the petrol.")
+      +'</p><div class="meter" aria-hidden="true"><i style="width:'+pct+'%"></i></div>'
+      +'<p style="margin-top:8px" class="mono">'+money(saving)+' / '+money(state.thresholdCents)+'</p></div></div>';
+    t.innerHTML=html;
+  }
+  document.getElementById("storebars").innerHTML=STORES.map(function(s){
+    var b=c.byStore[s.id];
+    var body;
+    if(!c.lines.length) body="<p>Nothing on your list yet.</p>";
+    else if(b.missing>0) body='<div class="amt">'+(b.missing===c.lines.length?"Not tracked":money(b.singleTotal))+'</div><p>'+(b.missing===c.lines.length?"None of your list is tracked at "+esc(s.name)+" yet.":"for the items tracked here — "+b.missing+" of "+c.lines.length+" not tracked at "+esc(s.name)+", so no full-shop total.")+"</p>";
+    else body='<div class="amt">'+money(b.singleTotal)+'</div><p>Everything on your list, one shop'+(c.bestSingle&&c.bestSingle.store===s.id?" — cheapest single shop.":".")+"</p>";
+    return '<div class="storebar" style="border-top-color:var(--'+s.id+')"><h3>'+esc(s.name)+'</h3>'+body+'</div>';
+  }).join("");
+}
+
+function renderSplit(c){
+  document.getElementById("splitgrid").innerHTML=STORES.map(function(s){
+    var b=c.byStore[s.id];
+    var inner;
+    if(!b.items.length) inner='<p class="empty">Nothing cheapest here right now.</p>';
+    else inner="<ul>"+b.items.slice().sort(function(a,b2){return b2.best.cents*b2.qty-a.best.cents*a.qty;}).map(function(l){
+      return "<li><div><strong>"+esc(l.p.name)+"</strong> <span class='small'>"+esc(l.p.sizeLabel)+"</span>"
+        +'<span class="qty"><button type="button" data-dec="'+esc(l.p.slug)+'" aria-label="One less '+esc(l.p.name)+'">−</button><b>'+l.qty+'</b><button type="button" data-inc="'+esc(l.p.slug)+'" aria-label="One more '+esc(l.p.name)+'">+</button></span>'
+        +'<br><button type="button" class="remove" data-remove="'+esc(l.p.slug)+'">Remove</button></div>'
+        +'<div class="mono"><strong>'+money(l.best.cents*l.qty)+'</strong>'+(l.qty>1?'<br><span class="small">'+money(l.best.cents)+" each</span>":"")+"</div></li>";
+    }).join("")+"</ul>";
+    return '<div class="storecard"><header style="background:var(--'+s.id+')"><span>'+esc(s.name)+(b.items.length?' · '+b.items.length+(b.items.length===1?" item":" items"):"")+'</span><span class="mono">'+money(b.total)+'</span></header>'+inner+"</div>";
+  }).join("");
+}
+
+function prediction(p){
+  var last = state.preferred==="woolworths" ? p.lastWoolworths : p.lastColes;
+  if(last==null) return {cls:"later", label:"No clear cycle", detail:"Not enough tracked specials to call it — buy on price, not timing."};
+  if(last===0) return {cls:"now", label:"On special now / just was", detail:"It was discounted in the current cycle — grab it before the catalogue turns over."};
+  var due=p.cycleWeeks-last;
+  if(due<=0) return {cls:"now", label:"Due now", detail:"Past its usual "+p.cycleWeeks+"-week cycle — likely discounted this week or next."};
+  if(due===1) return {cls:"soon", label:"Likely next week", detail:"Usually every "+p.cycleWeeks+" weeks; last special "+last+(last===1?" week":" weeks")+" ago."};
+  return {cls:due<=2?"soon":"later", label:"In about "+due+" weeks", detail:"Usually every "+p.cycleWeeks+" weeks; last special "+last+(last===1?" week":" weeks")+" ago."+(p.specialCents?" Usual special "+money(p.specialCents)+".":"")};
+}
+function renderPredict(c){
+  document.getElementById("predict-title").textContent="When will "+storeName(state.preferred)+" discount these?";
+  var ls=c.lines.length?c.lines:PRODUCTS.slice(0,8).map(function(p){return {p:p};});
+  document.getElementById("predlist").innerHTML=ls.map(function(l){
+    var pr=prediction(l.p);
+    return "<li><div><strong>"+esc(l.p.name)+"</strong> <span class='small'>"+esc(l.p.sizeLabel)+"</span><br><span class='small'>"+esc(pr.detail)+"</span></div>"
+      +'<div class="when"><span class="pill '+pr.cls+'">'+esc(pr.label)+"</span></div></li>";
+  }).join("");
+}
+
+function renderSuggest(c){
+  var buy=[],wait=[],swaps=[];
+  c.lines.forEach(function(l){
+    var p=l.p,b=l.best; if(!b) return;
+    if(p.specialCents && b.cents<=p.specialCents*1.05) buy.push("<strong>"+esc(p.name)+"</strong> at "+esc(storeName(b.store))+" "+money(b.cents)+" — at or near its usual special ("+money(p.specialCents)+"). Stock up.");
+    else if(p.specialCents && b.cents>p.specialCents*1.2 && p.cycleWeeks<=4) wait.push("<strong>"+esc(p.name)+"</strong> — best now is "+money(b.cents)+" but it usually drops to "+money(p.specialCents)+" about every "+p.cycleWeeks+" weeks. Buy one, wait for the drop.");
+    else if(b.store==="amazon") buy.push("<strong>"+esc(p.name)+"</strong> on Amazon AU at "+money(b.cents)+" — beats both supermarkets right now.");
+  });
+  PRODUCTS.forEach(function(p){ if(p.alternativeNote && state.list[p.slug]) swaps.push("<strong>"+esc(p.name)+":</strong> "+esc(p.alternativeNote)); });
+  function box(title,items,empty){ return '<div class="card"><h3>'+title+"</h3>"+(items.length?"<ul>"+items.slice(0,5).map(function(i){return "<li>"+i+"</li>";}).join("")+"</ul>":'<p class="small">'+empty+"</p>")+"</div>"; }
+  document.getElementById("suggestgrid").innerHTML=
+    box("Grab now",buy,"Nothing on your list is at its floor price right now.")
+    +box("Wait for the cycle",wait,"Nothing worth waiting on — prices on your list are already fair.")
+    +box("Swaps worth a look",swaps,"Add items to your list to see alternative suggestions.");
+}
+
+function renderCompare(){
+  document.getElementById("comparegrid").innerHTML=PRODUCTS.map(function(p){
+    var b=bestFor(p);
+    var prices=STORES.map(function(s){
+      var v=p.prices[s.id], src=p.sources[s.id]||{};
+      return '<div class="price'+(b&&b.store===s.id?" best":"")+'"><div class="store" style="color:var(--'+s.id+')">'+esc(s.name)+"</div>"
+        +'<input data-price="'+esc(p.slug)+":"+s.id+'" value="'+(v==null?"":(v/100).toFixed(2))+'" inputmode="decimal" placeholder="—" aria-label="'+esc(p.name)+" price at "+esc(s.name)+' in dollars">'
+        +'<div class="src">'+esc(src.note||"")+(src.note&&src.source?" · ":"")+esc(src.source||"")+(src.checked?" · "+esc(src.checked):"")+"</div></div>";
+    }).join("");
+    var inList=state.list[p.slug];
+    return '<article class="product"><h3>'+esc(p.name)+'</h3><p class="meta">'+esc(p.sizeLabel)+" · "+esc(p.category)
+      +(p.specialCents?" · usual special "+money(p.specialCents):"")+(p.cycleWeeks?" · drops about every "+p.cycleWeeks+" weeks":"")+"</p>"
+      +'<div class="prices">'+prices+"</div>"
+      +(p.alternativeNote?'<details><summary>Swap / stock-up note</summary><p>'+esc(p.alternativeNote)+"</p></details>":"")
+      +'<div class="row" style="margin-top:10px">'+(inList
+        ? '<span class="pill now">On your list × '+inList+'</span><button type="button" class="btn" data-inc="'+esc(p.slug)+'">Add one more</button>'
+        : '<button type="button" class="btn" data-add="'+esc(p.slug)+'">Add to list</button>')
+      +(p.sourceUrl?' <a class="btn" href="'+esc(p.sourceUrl)+'" target="_blank" rel="noopener">Source</a>':"")
+      +"</div></article>";
+  }).join("");
+}
+
+function filteredSpecials(){
+  return SPECIALS.filter(function(sp){
+    if(state.specialStore!=="all"&&sp.store!==state.specialStore) return false;
+    if(state.specialCat!=="all"&&sp.category!==state.specialCat) return false;
+    if(state.specialQuery && (sp.name+" "+sp.category).toLowerCase().indexOf(state.specialQuery)===-1) return false;
+    return true;
+  });
+}
+function renderSpecials(){
+  var all=filteredSpecials(), shown=all.slice(0,state.specialShown);
+  document.getElementById("special-count").textContent="Showing "+shown.length+" of "+all.length+" specials";
+  document.getElementById("specialgrid").innerHTML=shown.map(function(sp){
+    var idx=SPECIALS.indexOf(sp);
+    var off=sp.wasCents?Math.round((1-sp.priceCents/sp.wasCents)*100):null;
+    return '<article class="special"><span class="small"><strong style="color:var(--'+sp.store+')">'+esc(storeName(sp.store))+"</strong> · "+esc(sp.category)+"</span>"
+      +"<h3>"+esc(sp.name)+"</h3>"
+      +'<div><span class="amt">'+money(sp.priceCents)+"</span> "
+      +(sp.wasCents?'<span class="was">'+money(sp.wasCents)+'</span> <span class="off">'+off+"% OFF</span>":"")
+      +"</div>"
+      +'<span class="small">'+esc(sp.sourceLabel)+"</span>"
+      +'<button type="button" class="btn" data-special="'+idx+'">Add to list</button></article>';
+  }).join("") || '<p class="small">No specials match that search.</p>';
+  document.getElementById("special-more").style.display = all.length>state.specialShown ? "" : "none";
+}
+
+function render(){
+  var c=compute();
+  document.getElementById("thr-out").textContent=money(state.thresholdCents);
+  document.querySelectorAll("[data-pref]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-pref")===state.preferred?"true":"false"); });
+  renderVerdict(c); renderSplit(c); renderPredict(c); renderSuggest(c); renderCompare();
+}
+var toastTimer;
+function toast(msg){
+  var t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show");},2600);
+}
+function copyText(text,msg){
+  function done(){ toast(msg); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done,function(){fallback();}); }
+  else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){ toast("Copy didn't work — long-press to copy manually."); }
+    document.body.removeChild(ta);
+  }
+}
+
+document.addEventListener("click",function(e){
+  var el=e.target.closest("[data-inc],[data-dec],[data-remove],[data-add],[data-pref],[data-special]");
+  if(!el) return;
+  if(el.hasAttribute("data-pref")){ state.preferred=el.getAttribute("data-pref"); render(); return; }
+  if(el.hasAttribute("data-inc")){ var s1=el.getAttribute("data-inc"); state.list[s1]=(state.list[s1]||0)+1; render(); return; }
+  if(el.hasAttribute("data-dec")){ var s2=el.getAttribute("data-dec"); state.list[s2]--; if(state.list[s2]<=0) delete state.list[s2]; render(); return; }
+  if(el.hasAttribute("data-remove")){ delete state.list[el.getAttribute("data-remove")]; render(); return; }
+  if(el.hasAttribute("data-add")){ var s3=el.getAttribute("data-add"); state.list[s3]=(state.list[s3]||0)+1; render(); toast(product(s3).name+" added to your list."); return; }
+  if(el.hasAttribute("data-special")){
+    var sp=SPECIALS[Number(el.getAttribute("data-special"))];
+    var slug=sp.productSlug;
+    if(!slug||!product(slug)){
+      slug="special-"+sp.store+"-"+sp.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,48);
+      if(!product(slug)){
+        var prices={woolworths:null,coles:null,aldi:null,amazon:null}; prices[sp.store]=sp.priceCents;
+        var sources={}; sources[sp.store]={note:sp.wasCents?"was "+money(sp.wasCents):"",source:sp.sourceLabel,checked:""};
+        PRODUCTS.push({slug:slug,name:sp.name,sizeLabel:"Catalogue special",category:sp.category,regularCents:sp.wasCents,specialCents:sp.priceCents,cycleWeeks:4,lastWoolworths:null,lastColes:null,alternativeNote:"",sourceUrl:"",prices:prices,sources:sources});
+      }
+    }
+    state.list[slug]=(state.list[slug]||0)+1; render();
+    toast(sp.name+" added — see it in your split above.");
+    return;
+  }
+});
+document.addEventListener("change",function(e){
+  var input=e.target.closest("[data-price]"); if(!input) return;
+  var parts=input.getAttribute("data-price").split(":"), p=product(parts[0]);
+  var val=parseFloat(input.value);
+  p.prices[parts[1]] = isNaN(val)||val<0 ? null : Math.round(val*100);
+  if(!p.sources[parts[1]]) p.sources[parts[1]]={};
+  p.sources[parts[1]].source="Your price"; p.sources[parts[1]].checked="just now";
+  render(); toast("Price updated — split recalculated.");
+});
+document.getElementById("thr-minus").addEventListener("click",function(){ state.thresholdCents=Math.max(0,state.thresholdCents-200); render(); });
+document.getElementById("thr-plus").addEventListener("click",function(){ state.thresholdCents+=200; render(); });
+document.getElementById("reset").addEventListener("click",function(){ resetList(); render(); toast("Sample basket restored."); });
+document.getElementById("clear").addEventListener("click",function(){ state.list={}; render(); });
+document.getElementById("copy-list").addEventListener("click",function(){
+  var c=compute(); if(!c.lines.length){ toast("Your list is empty."); return; }
+  var out=["Grocery Price Splitter — my split list (snapshot prices, check in store)",""];
+  STORES.forEach(function(s){
+    var b=c.byStore[s.id]; if(!b.items.length) return;
+    out.push(s.name+" — "+money(b.total));
+    b.items.forEach(function(l){ out.push("  • "+l.qty+" × "+l.p.name+" ("+l.p.sizeLabel+") — "+money(l.best.cents*l.qty)); });
+    out.push("");
+  });
+  out.push("Split total: "+money(c.split)+(c.bestSingle?" · cheapest single shop "+storeName(c.bestSingle.store)+" "+money(c.bestSingle.cents)+" · saving "+money(c.bestSingle.cents-c.split):""));
+  copyText(out.join("\n"),"Split list copied — paste it anywhere.");
+});
+document.getElementById("copy-feedback").addEventListener("click",function(){
+  var v=document.getElementById("feedback-text").value.trim();
+  if(!v){ toast("Write a line of feedback first."); return; }
+  copyText("Grocery Price Splitter test feedback: "+v,"Feedback copied — send it back to whoever shared the link.");
+});
+document.getElementById("add-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=document.getElementById("add-name").value.trim(); if(!name) return;
+  var prices={},sources={},any=false;
+  STORES.forEach(function(s){
+    var v=parseFloat(document.getElementById("add-"+s.id).value);
+    prices[s.id]=isNaN(v)||v<0?null:Math.round(v*100);
+    if(prices[s.id]!=null){ any=true; sources[s.id]={note:"",source:"Your price",checked:"just now"}; }
+  });
+  if(!any){ toast("Add at least one store price."); return; }
+  var slug="custom-"+name.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,40)+"-"+Date.now();
+  var vals=STORES.map(function(s){return prices[s.id];}).filter(function(v){return v!=null;});
+  PRODUCTS.unshift({slug:slug,name:name,sizeLabel:"Your item",category:"Your items",regularCents:Math.max.apply(null,vals),specialCents:null,cycleWeeks:4,lastWoolworths:null,lastColes:null,alternativeNote:"",sourceUrl:"",prices:prices,sources:sources});
+  state.list[slug]=1; render(); e.target.reset();
+  toast(name+" added to your list.");
+  document.getElementById("verdict").scrollIntoView({behavior:"smooth"});
+});
+document.querySelectorAll("#store-chips button").forEach(function(b){
+  b.addEventListener("click",function(){
+    state.specialStore=b.getAttribute("data-store"); state.specialShown=24;
+    document.querySelectorAll("#store-chips button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+    renderSpecials();
+  });
+});
+document.getElementById("special-search").addEventListener("input",function(e){ state.specialQuery=e.target.value.trim().toLowerCase(); state.specialShown=24; renderSpecials(); });
+document.getElementById("special-cat").addEventListener("change",function(e){ state.specialCat=e.target.value; state.specialShown=24; renderSpecials(); });
+document.getElementById("special-more").addEventListener("click",function(){ state.specialShown+=24; renderSpecials(); });
+
+(function init(){
+  var cats=[]; SPECIALS.forEach(function(sp){ if(cats.indexOf(sp.category)===-1) cats.push(sp.category); });
+  cats.sort();
+  var sel=document.getElementById("special-cat");
+  cats.forEach(function(cat){ var o=document.createElement("option"); o.value=cat; o.textContent=cat; sel.appendChild(o); });
+  var coles=SPECIALS.filter(function(s){return s.store==="coles";}).length;
+  var aldi=SPECIALS.filter(function(s){return s.store==="aldi";}).length;
+  document.getElementById("specials-sub").textContent=SPECIALS.length+" specials for the catalogue week from Wed 16 Dec 2026: "+coles+" Coles NSW half-price items (Wed 16 – Thu 24 Dec) and "+aldi+" ALDI Special Buys (on sale Wed 16 Dec, while stocks last). Tap “Add to list” and the split updates.";
+  render(); renderSpecials();
+})();
+</script>
+</body>
+</html>
